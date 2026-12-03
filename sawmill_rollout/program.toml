@@ -1,0 +1,18 @@
+# Program-level settings. Command-line flags override these (see README).
+
+[program]
+name = "Greenfield Sawmill Rollout"
+first_ntp = 2027-01-04          # NTP of the first mill (snapped to a Monday)
+stagger_months = 3              # months between consecutive mill NTPs
+deadline = 2030-12-31           # every mill must hit "first board" by this date
+
+[template]
+build_complete_task = "T21"     # milestone that ends the 1-year build (first board)
+ramp_task = "T22"               # post-build ramp-up task
+target_build_weeks = 52         # warn if NTP -> first board runs longer
+ramp_start_pct = 30             # % of nameplate output at first board
+
+[pms]
+names = ["PM-A", "PM-B", "PM-C"]
+capacity_fte = 1.0              # PM load above this is flagged as overloaded
+assignment = "round_robin"      # "round_robin" or "balance" (least-loaded PM)
