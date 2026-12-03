@@ -321,7 +321,7 @@ def write_report(path, *, cfg, tpl, mills, weeks, total, detail, cap_weeks, inst
     peak = max(max(v) for v in total.values())
     total_cap = sum(m.capacity_mmbf for m in mills)
 
-    plot_cfg = {"displaylogo": False, "responsive": True}
+    plot_cfg = {"displaylogo": False, "responsive": True, "modeBarButtonsToRemove": ["toImage"]}
     figs = {
         "gantt": program_gantt(mills, pm_names, cfg),
         "workload": workload_chart(weeks, total, detail, pm_names, mills, cap),
@@ -386,4 +386,6 @@ Hover for the split by mill. The dashed line is capacity; dark segments are over
 </div>
 <div class="card"><h2>Mills</h2>{mill_tbl}</div>
 </main></body></html>"""
-    path.write_text(doc, encoding="utf-8")
+    # Plotly's bundle has one literal U+FFFD inside a regex; escape it so the file is clean UTF-8
+    # text for hosts that reject raw replacement characters (the escape is equivalent in JS).
+    path.write_text(doc.replace("\ufffd", "\\uFFFD"), encoding="utf-8")
