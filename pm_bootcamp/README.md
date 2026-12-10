@@ -18,7 +18,9 @@ Progress is stored in the browser's `localStorage` under the key `pmbc.v1`.
 
 ## Branding
 
-Edit `js/brand.js`: course name, organization name, primary colour and an optional logo file placed beside `index.html`. Nothing else needs to change.
+All branding lives in `js/brand.js`: course name, organization, logo (inline SVG or image file), extra Google Fonts and theme colour/font variables. Nothing else needs to change.
+
+This copy is themed for TLM from the public tlm.com site: brand green `#1A5B2F`, charcoal `#202922`, sage `#DADAC8`, Inter with Roboto Mono labels, and the TLM logo mark. The comment at the top of `brand.js` explains how to return to the neutral look.
 
 ## Files
 

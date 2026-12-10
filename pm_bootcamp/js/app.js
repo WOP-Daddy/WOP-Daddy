@@ -448,8 +448,14 @@ document.addEventListener('keydown',e=>{
   }
   if(FC&&(e.key===' '||e.key==='Enter')&&!FC.flip&&$('#fcard .card')){FC.flip=true;drawCard();e.preventDefault()}
 });
-(function(){const br=$('.brand');if(br){br.textContent=B.name;if(B.logo){const im=document.createElement('img');im.src=B.logo;im.alt='';im.style.cssText='height:28px;width:auto;vertical-align:middle;margin-right:10px';br.prepend(im)}}
-  if(B.primary&&/^#[0-9a-f]{3,8}$/i.test(B.primary))document.documentElement.style.setProperty('--cobalt',B.primary);
+(function(){const root=document.documentElement,br=$('.brand');
+  /* brand.js is a local settings file the course owner edits, so its logo SVG and theme values are trusted configuration */
+  if(B.primary&&/^#[0-9a-f]{3,8}$/i.test(B.primary))root.style.setProperty('--cobalt',B.primary);
+  Object.entries(B.theme||{}).forEach(([k,v])=>{if(/^--[a-z0-9-]+$/i.test(k))root.style.setProperty(k,String(v))});
+  if(B.googleFonts){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+encodeURI(B.googleFonts)+'&display=swap';document.head.appendChild(l)}
+  if(br){br.textContent=B.name;if(B.logoSvg){const sp=document.createElement('span');sp.innerHTML=B.logoSvg;sp.style.color=B.logoColor||'currentColor';br.prepend(sp)}
+    else if(B.logo){const im=document.createElement('img');im.src=B.logo;im.alt='';im.style.cssText='height:28px;width:auto;vertical-align:middle;margin-right:10px';br.prepend(im)}}
+  if(B.org)document.title=B.name+' · '+B.org;
   const f=$('#brandorg');if(f&&B.org)f.textContent=B.org+' · ';})();
 route();
 }
