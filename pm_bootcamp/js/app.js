@@ -1,4 +1,4 @@
-/* PM Boot Camp app: routing, progress, quizzes, mock exams, flashcards, notebook and export. */
+/* PM Foundations app: routing, progress, quizzes, mock exams, flashcards, notebook and export. */
 {
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -9,9 +9,19 @@ const parseDay=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Dat
 
 /* ---------- state ---------- */
 const KEY='pmbc.v1';
-const blank=()=>({track:'pmp',examDate:'',hrs:8,sec:{},labs:{},quiz:{},notes:{},refl:{},cards:{},qlog:{},missed:{},mocks:[],mycards:[],last:''});
+const blank=()=>({track:'new',examDate:'',hrs:3,sec:{},labs:{},quiz:{},notes:{},refl:{},cards:{},qlog:{},missed:{},mocks:[],mycards:[],last:''});
 let S=blank();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
+if(S.track==='pmp'||S.track==='capm')S.track='cert';
+const B=Object.assign({name:'PM Foundations',org:'',primary:'',logo:''},window.BRAND||{});
+const TK=window.TAKEAWAYS||{};
+const words=h=>String(h).replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
+const secMins=s=>Math.max(1,Math.round(words(s.body)/200));
+const readMins=m=>m.sections.reduce((a,s)=>a+secMins(s),0);
+/* realistic study time: reading at study pace, 15 min per lab, 1.5 min per quiz question, 5 min per reflection */
+const estMins=(m,refresh)=>Math.round(refresh?readMins(m)*.5+m.quiz.length*1.5+10:readMins(m)*1.6+(m.labs||[]).length*15+m.quiz.length*1.5+m.reflect.length*5);
+const hm=n=>n<60?n+' min':(Math.round(n/15)/4).toString().replace(/\.0+$/,'')+' h';
+const TRACKS={new:'New to project management',refresh:'Refresher',cert:'Heading to certification'};
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},150)};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)};
 
@@ -82,11 +92,10 @@ window.addEventListener('hashchange',route);
 
 /* ---------- home ---------- */
 function plan(){
-  const mult=S.track==='refresh'?.55:1;
-  const rows=M.map(m=>({m,h:Math.max(1,Math.round(m.hours*mult*2)/2),opt:S.track==='capm'&&!m.capm}));
-  rows.push({m:{id:'mock',num:15,title:'Mock exams and final review',domain:'core'},h:S.track==='capm'?5:8,mock:true});
+  const rows=M.map(m=>({m,h:estMins(m,S.track==='refresh')/60}));
+  rows.push({m:{id:'mock',num:15,title:'Practice exam and review',domain:'core'},h:S.track==='cert'?6:1.5,mock:true});
   let t=0;rows.forEach(r=>{r.s=t;t+=r.h});
-  const hrs=Math.max(1,+S.hrs||8),weeks=Math.max(1,Math.ceil(t/hrs));
+  const hrs=Math.max(1,+S.hrs||3),weeks=Math.max(1,Math.ceil(t/hrs));
   let examW=null;if(S.examDate){examW=(parseDay(S.examDate)-parseDay(today()))/864e5/7}
   return {rows,total:t,hrs,weeks,examW,span:Math.max(weeks,examW&&examW>0?Math.ceil(examW+.6):0)};
 }
@@ -96,48 +105,48 @@ function renderHome(){
   const mastered=TERMS().filter(c=>(S.cards[c.id]||0)>=4).length,mockBest=S.mocks.length?Math.max(...S.mocks.map(x=>x.score)):null;
   const next=M.find(m=>modPct(m)<100)||M[0],lastM=byId[S.last]||next;
   let warn='';
-  if(P.examW!=null){if(P.examW<0)warn='Your exam date is in the past. Update it to see a schedule.';
-    else if(P.examW<P.weeks)warn=`At ${P.hrs} hours a week the plan needs ${P.weeks} weeks, but your exam is ${Math.max(0,Math.floor(P.examW))} weeks away. Raise weekly hours to about ${Math.ceil(P.total/Math.max(.5,P.examW))} or switch to the refresher track.`}
+  if(P.examW!=null){if(P.examW<0)warn='Your target date is in the past. Update it to see a schedule.';
+    else if(P.examW<P.weeks)warn=`At ${P.hrs} hours a week the plan needs ${P.weeks} weeks, but your target is ${Math.max(0,Math.floor(P.examW))} weeks away. Raise weekly hours to about ${Math.ceil(P.total/Math.max(.5,P.examW))}${S.track==='refresh'?'':' or, if you have prior experience, switch to the Refresher track'}.`}
   const labelW=span>14?2:1;
   view.innerHTML=`<section class="band"><div class="wrap">
-  <div class="hero-top"><div><h1>Project management boot camp for CAPM and PMP</h1>
-  <p class="lede">Fifteen modules, ${QS.length} exam-style questions, ${TERMS().length} flashcards and hands-on labs for the keystone skills. Built for career starters and experienced leaders who need a structured refresher.</p></div>
-  <div class="panel"><b>Your track</b><div class="tracks" style="margin-top:8px">${[['capm','CAPM'],['pmp','PMP'],['refresh','Refresher (experienced)']].map(([k,l])=>`<button data-track="${k}" class="${S.track===k?'on':''}">${l}</button>`).join('')}</div>
-  <div class="ctrl"><label class="f">Exam date<input type="date" id="examDate" value="${esc(S.examDate)}"></label><label class="f">Hours per week<input type="number" id="hrs" min="1" max="40" value="${esc(S.hrs)}"></label></div></div></div>
+  <div class="hero-top"><div><h1>Project management foundations</h1>
+  <p class="lede">The groundwork every project professional needs, in fifteen short modules with hands-on labs, quick checks and a notebook you keep. Start here before formal CAPM or PMP preparation, or use it to get back up to speed.</p></div>
+  <div class="panel"><b>Your track</b><div class="tracks" style="margin-top:8px">${Object.entries(TRACKS).map(([k,l])=>`<button data-track="${k}" class="${S.track===k?'on':''}">${l}</button>`).join('')}</div>
+  <div class="ctrl"><label class="f">Target finish date<input type="date" id="examDate" value="${esc(S.examDate)}"></label><label class="f">Hours per week<input type="number" id="hrs" min="1" max="40" value="${esc(S.hrs)}"></label></div></div></div>
   <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Your ${P.weeks}-week plan, ${Math.round(P.total)} hours</h2><a class="btn pri" href="#m-${lastM.id}">${S.last?'Continue':'Start'}: Module ${lastM.num}</a></div>
   ${warn?`<div class="fb bad">${esc(warn)}</div>`:''}
   <div class="gantt" style="--wk:${wk}%">
    <div class="g-head"><div>Module</div><div class="g-weeks">${Array.from({length:span},(_,i)=>i%labelW===0?`<span class="${i%2?'alt':''}" style="left:${(i+.5)*wk}%"><i>Wk </i>${i+1}</span>`:'').join('')}</div></div>
-   ${P.rows.map(r=>{const p=r.mock?pct(Math.min(S.mocks.length,3),3):modPct(r.m),c=`var(--${r.m.domain})`;return `<a class="g-row" href="${r.mock?'#exam':'#m-'+r.m.id}" title="${esc(r.m.title)}: ${r.h} h${r.opt?' (optional for CAPM)':''}"><div class="g-lab"><b>${String(r.m.num).padStart(2,'0')}</b>${esc(r.m.title)}${r.opt?' <span class="small">optional</span>':''}</div><div class="g-track">
-     <div class="g-bar" style="--c:${c};left:${r.s/P.hrs*wk}%;width:max(6px,${r.h/P.hrs*wk}%);${r.opt?'opacity:.45':''}"><i style="width:${p}%"></i></div>
-     ${P.examW>0?`<div class="g-ms" style="left:${Math.min(P.examW,span)*wk}%">${r===P.rows[0]?'<span>Exam</span>':''}</div>`:''}</div></a>`}).join('')}
+   ${P.rows.map(r=>{const p=r.mock?pct(Math.min(S.mocks.length,3),3):modPct(r.m),c=`var(--${r.m.domain})`;return `<a class="g-row" href="${r.mock?'#exam':'#m-'+r.m.id}" title="${esc(r.m.title)}: about ${hm(Math.round(r.h*60))}"><div class="g-lab"><b>${String(r.m.num).padStart(2,'0')}</b>${esc(r.m.title)}</div><div class="g-track">
+     <div class="g-bar" style="--c:${c};left:${r.s/P.hrs*wk}%;width:max(6px,${r.h/P.hrs*wk}%)"><i style="width:${p}%"></i></div>
+     ${P.examW>0?`<div class="g-ms" style="left:${Math.min(P.examW,span)*wk}%">${r===P.rows[0]?'<span>Target</span>':''}</div>`:''}</div></a>`}).join('')}
   </div>
   <div class="legend"><span><i style="--c:var(--core)"></i>Foundations</span><span><i style="--c:var(--process)"></i>Process</span><span><i style="--c:var(--people)"></i>People</span><span><i style="--c:var(--business)"></i>Business environment</span><span>Solid fill shows your progress. Click any row to open it.</span></div>
   <div class="stats">
    <div class="stat"><b>${done}/${M.length}</b><span>modules complete</span></div>
    <div class="stat"><b>${avg==null?'–':avg+'%'}</b><span>average best quiz score</span></div>
-   <div class="stat"><b>${mockBest==null?'–':mockBest+'%'}</b><span>best mock exam</span></div>
+   <div class="stat"><b>${mockBest==null?'–':mockBest+'%'}</b><span>best practice exam</span></div>
    <div class="stat"><b>${mastered}</b><span>flashcards mastered</span></div>
   </div></div></section>
   <section class="band zone"><div class="wrap grid2">
-   <div><h2>Readiness by exam domain</h2><p class="small">From every quiz and mock question you have answered. Aim for 75% or better in each domain on fresh questions before booking. PMI does not publish a passing score.</p>
+   <div><h2>Strength by domain</h2><p class="small">From every quiz and practice question you have answered, grouped the way PMI groups its exams. Above 75% in each area is a good sign you are ready for formal certification study.</p>
    ${['people','process','business'].map(k=>{const [r,n]=ds[k];return `<div class="mrow"><span>${DOM[k]}</span><div class="meter" style="--c:var(--${k})"><i style="width:${pct(r,n)}%"></i></div><b>${n?pct(r,n)+'%':'–'}</b></div><div class="small" style="margin:-4px 0 8px">${n} answered</div>`}).join('')}
-   <div class="row" style="margin-top:12px"><a class="btn pri" href="#exam" data-diag>Take the 20-question diagnostic</a></div></div>
-   <div><h2>How to use this boot camp</h2>
-   <p><b>New to project management:</b> work through modules in order. Do every lab and reflection; they build the vocabulary later modules assume.</p>
-   <p><b>Experienced practitioner:</b> take the diagnostic, then each module's quiz first. Read only the lessons behind missed questions, and watch for "how my company does it" answers.</p>
-   <p><b>Final two weeks:</b> full timed mock exams, then retry missed questions and drill flashcards daily. Export your notebook as a one-stop study guide.</p>
-   <p class="small">PMP applicants need 35 contact hours of project management education. Self-study here builds knowledge, but contact hours must be documented by the education provider; confirm with yours or with an authorized training partner.</p></div>
+   <div class="row" style="margin-top:12px"><a class="btn pri" href="#exam" data-diag>Check what you already know (20 questions)</a><button class="btn" data-report>Copy progress report</button></div><p class="small" style="margin-top:8px">The report is a short text summary of modules completed and scores, ready to paste into an email or chat to your manager.</p></div>
+   <div><h2>How to use this course</h2>
+   <p><b>New to project management:</b> one module at a time, in order. Read the 60-second takeaways first, then the lessons, then do the lab and the quick check. Most modules take about an hour, and every lesson is a few minutes' reading, so it fits around a working day.</p>
+   <p><b>Coming back to it:</b> choose the Refresher track. Read each module's takeaways and take its quiz; open the lessons only for questions you miss.</p>
+   <p><b>Heading to certification:</b> finish every module, then use the timed practice exams and flashcards. This course is a foundation, not a replacement for a formal CAPM or PMP prep course, which also supplies the documented contact hours PMI requires.</p>
+   <p><b>Your notes travel with you:</b> the Notebook exports everything you write as a study guide.</p></div>
   </div></section>`;
 }
 
 /* ---------- module catalog ---------- */
 function renderModules(){
-  view.innerHTML=`<section class="band"><div class="wrap"><h1>Modules</h1><p class="lede">Each module has lessons, labs, reflection prompts, key terms and an exam-style quiz. A module is complete when every lesson is ticked, every lab is worked and the quiz is passed at 70% or higher.</p>
+  view.innerHTML=`<section class="band"><div class="wrap"><h1>Modules</h1><p class="lede">Each module opens with its key takeaways, then short lessons, a hands-on lab, reflection prompts and a quick check. A module is complete when every lesson is ticked, every lab is worked and the quiz is passed at 70% or higher.</p>
   <div class="grid2" style="margin-top:20px">${M.map(m=>{const p=modPct(m),q=S.quiz[m.id];return `<a class="panel" href="#m-${m.id}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px">
    <div class="row" style="justify-content:space-between"><span class="mnum">Module ${m.num}</span><span class="chip d-${m.domain}">${DOM[m.domain]}</span></div>
    <h3 style="margin:0">${esc(m.title)}</h3><p style="margin:0;color:var(--muted)">${esc(m.summary)}</p>
-   <div class="small">${m.hours} h · ${m.sections.length} lessons · ${(m.labs||[]).length} lab${(m.labs||[]).length>1?'s':''} · ${m.quiz.length} questions${S.track==='capm'&&!m.capm?' · optional for CAPM':''}</div>
+   <div class="small">About ${hm(estMins(m))} · ${m.sections.length} lessons · ${(m.labs||[]).length} lab${(m.labs||[]).length>1?'s':''} · ${m.quiz.length} questions</div>
    <div class="mrow" style="grid-template-columns:minmax(0,1fr) 46px;margin:0"><div class="meter"><i style="width:${p}%"></i></div><b>${p}%</b></div>
    ${q?`<div class="small">Quiz best ${q.best}% · ${q.n} attempt${q.n>1?'s':''}</div>`:''}</a>`}).join('')}</div></div></section>`;
 }
@@ -158,16 +167,17 @@ function renderModule(m){
    <h4>Progress ${modPct(m)}%</h4><div class="meter" style="margin:0 10px"><i style="width:${modPct(m)}%"></i></div>
   </nav>
   <article id="top">
-   <header class="mhead"><div class="row" style="justify-content:space-between"><span class="mnum">Module ${m.num} of ${M.length-1}</span><span class="row"><span class="chip d-${m.domain}">${DOM[m.domain]}</span><span class="small">about ${m.hours} hours</span></span></div>
+   <header class="mhead"><div class="row" style="justify-content:space-between"><span class="mnum">Module ${m.num} of ${M.length-1}</span><span class="row"><span class="chip d-${m.domain}">${DOM[m.domain]}</span><span class="small">${readMins(m)} min reading · about ${hm(estMins(m))} in total</span></span></div>
    <h1 style="margin-top:8px">${esc(m.title)}</h1><p class="lede">${esc(m.summary)}</p>
+   ${TK[m.id]?`<div class="takeaways"><h3>In 60 seconds</h3><ul>${TK[m.id].map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${S.track==='refresh'?`<p class="small" style="margin:8px 0 0">Refresher track: if these all feel familiar, <a href="#m-${m.id}" data-go="quiz">jump to the quiz</a> and come back to lessons behind anything you miss.</p>`:''}</div>`:''}
    <h4>By the end of this module you can</h4><ul class="obj">${m.objectives.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></header>
-   <div id="lessons">${m.sections.map((s,j)=>`<section class="lesson block" id="s-${j}"><h3>${esc(s.h)}</h3>${s.body}<label class="got"><input type="checkbox" data-sec="${j}" ${sec[j]?'checked':''}> I can explain this without looking</label></section>`).join('')}</div>
+   <div id="lessons">${m.sections.map((s,j)=>`<section class="lesson block" id="s-${j}"><h3>${esc(s.h)}</h3><p class="small" style="margin-top:-6px">${secMins(s)} min read</p>${s.body}<label class="got"><input type="checkbox" data-sec="${j}" ${sec[j]?'checked':''}> I can explain this without looking</label></section>`).join('')}</div>
    ${(m.labs||[]).map((l,j)=>`<section class="block" id="lab-${j}"><div class="lab"><div class="lab-h">Lab: ${esc(l.title)}<span>${lab[j]?'Completed ✓':'Interactive'}</span></div><div class="lab-b" data-lab="${j}"></div></div></section>`).join('')}
    <section class="block" id="reflect"><h2>Reflect</h2><p class="small">Answers save automatically and appear in your notebook export. Two or three honest sentences each beats a perfect paragraph you never write.</p>
    ${m.reflect.map((p,j)=>`<div class="reflect"><p>${esc(p)}</p><textarea data-refl="${j}" aria-label="Reflection ${j+1}" placeholder="Write your reflection…">${esc(S.refl[m.id]?.[j]||'')}</textarea></div>`).join('')}</section>
    <section class="block" id="terms"><h2>Key terms</h2><p class="small">All of these are in your flashcard deck.</p><div class="terms">${m.terms.map(([t,d])=>`<div class="term"><b>${esc(t)}</b>${esc(d)}</div>`).join('')}</div></section>
    <section class="block" id="quiz"><h2>Quiz</h2><div id="quizbox"></div></section>
-   <div class="pager">${prev?`<a class="btn" href="#m-${prev.id}">← Module ${prev.num}: ${esc(prev.title)}</a>`:'<span></span>'}${nxt?`<a class="btn pri" href="#m-${nxt.id}">Module ${nxt.num}: ${esc(nxt.title)} →</a>`:`<a class="btn pri" href="#exam">Take a mock exam →</a>`}</div>
+   <div class="pager">${prev?`<a class="btn" href="#m-${prev.id}">← Module ${prev.num}: ${esc(prev.title)}</a>`:'<span></span>'}${nxt?`<a class="btn pri" href="#m-${nxt.id}">Module ${nxt.num}: ${esc(nxt.title)} →</a>`:`<a class="btn pri" href="#exam">Take a practice exam →</a>`}</div>
   </article>
   <aside class="notes" id="notes"><div class="hd"><h3 style="margin:0">My notes</h3><button class="btn sm fabx" data-closenotes aria-label="Close notes">Close</button></div>
    <p class="small" style="margin:0">Module ${m.num}. Highlight lesson text to add it here. Saved in this browser.</p>
@@ -185,7 +195,7 @@ function refreshOutline(m){const o=$('.outline');if(!o)return;const sec=S.sec[m.
   const p=modPct(m);o.querySelectorAll('h4')[2].textContent=`Progress ${p}%`;o.querySelector('.meter i').style.width=p+'%'}
 function quizIntro(m){
   const q=S.quiz[m.id],box=$('#quizbox');
-  box.innerHTML=`<div class="qz"><p>${m.quiz.length} exam-style questions in practice mode: you get feedback and an explanation after each answer. Pass at 70% to complete the module; aim for 85% before moving on if you are preparing for the PMP.</p>
+  box.innerHTML=`<div class="qz"><p>${m.quiz.length} scenario questions in practice mode: you get feedback and an explanation after each answer. Pass at 70% to complete the module. Missed questions are saved for review.</p>
   ${q?`<p><b>Best ${q.best}%</b> · last ${q.last}% · ${q.n} attempt${q.n>1?'s':''}</p>`:''}
   <div class="row"><button class="btn pri" data-startquiz>${q?'Retake quiz':'Start quiz'}</button><button class="btn" data-startquiz="exam">Exam conditions (no hints)</button></div></div>`;
 }
@@ -245,12 +255,11 @@ function pickQs(src,count){
   else if(src==='people'||src==='process'||src==='business')pool=QS.filter(q=>q.d===src);
   else if(src==='diag'){const per={};shuffle(QS).forEach(q=>{per[q.mod]=per[q.mod]||[];per[q.mod].push(q)});const out=[];let round=0;while(out.length<count&&round<10){Object.values(per).forEach(a=>{if(a[round]&&out.length<count)out.push(a[round])});round++}return shuffle(out)}
   else if(byId[src])pool=QS.filter(q=>q.mod===src);
-  if(S.track==='capm'&&src==='all')pool=pool.filter(q=>q.mod==='bank'||byId[q.mod]?.capm);
-  return shuffle(pool).slice(0,count);
+    return shuffle(pool).slice(0,count);
 }
 function renderExam(){
   const missed=Object.keys(S.missed).length;
-  view.innerHTML=`<section class="band"><div class="wrap"><h1>Mock exams</h1>
+  view.innerHTML=`<section class="band"><div class="wrap"><h1>Practice exams</h1>
   <p class="lede">Mix questions from every module plus a bank of extra situational items. Exam mode hides feedback until you submit and runs a clock at real exam pace.</p>
   <div id="runner"></div>
   <div class="grid2" id="examsetup" style="margin-top:12px">
@@ -269,7 +278,7 @@ function renderExam(){
 function startExam(src,n,mode,pace){
   const qs=pickQs(src,n);if(!qs.length){toast('No questions match that choice yet.');return}
   $('#examsetup').style.display='none';
-  startRunner($('#runner'),qs,{mode,limit:pace?qs.length*pace:0,ctx:{kind:'mock',src},title:src==='diag'?'Diagnostic':'Mock exam'});
+  startRunner($('#runner'),qs,{mode,limit:pace?qs.length*pace:0,ctx:{kind:'mock',src},title:src==='diag'?'Diagnostic':'Practice exam'});
 }
 
 /* ---------- flashcards ---------- */
@@ -330,16 +339,17 @@ function renderNotebook(){
    <label class="f" style="margin-top:10px">Notes<textarea data-nbnote="${m.id}">${esc(S.notes[m.id]||'')}</textarea></label>
    ${m.reflect.map((p,j)=>`<label class="f" style="margin-top:10px">${esc(p)}<textarea data-nbrefl="${m.id}:${j}" style="min-height:80px">${esc(r[j]||'')}</textarea></label>`).join('')}</details>`}).join('')}
   <h2 style="margin-top:32px">Missed questions (${missed.length})</h2>
-  ${missed.length?`<p><a class="btn sm" href="#exam">Retry them on the Mock exam page</a></p>${missed.slice(0,40).map(q=>`<details><summary>${esc(q.q.slice(0,120))}${q.q.length>120?'…':''}</summary><p>${esc(q.q)}</p><p>Best answer: <b>${esc(q.o[q.a])}</b></p><p>${esc(q.x)}</p></details>`).join('')}`:'<div class="empty">No missed questions yet. Questions you miss in quizzes and mock exams collect here until you answer them correctly.</div>'}
+  ${missed.length?`<p><a class="btn sm" href="#exam">Retry them on the Practice exam page</a></p>${missed.slice(0,40).map(q=>`<details><summary>${esc(q.q.slice(0,120))}${q.q.length>120?'…':''}</summary><p>${esc(q.q)}</p><p>Best answer: <b>${esc(q.o[q.a])}</b></p><p>${esc(q.x)}</p></details>`).join('')}`:'<div class="empty">No missed questions yet. Questions you miss in quizzes and practice exams collect here until you answer them correctly.</div>'}
   </div></section>`;
 }
 const strip=h=>h.replace(/<li>/g,'\n- ').replace(/<\/(p|h4|tr|div)>/g,'\n').replace(/<br>/g,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\n{3,}/g,'\n\n').trim();
 function buildMD(){
   const t=$('#xt')?.checked!==false,f=$('#xf')?.checked!==false,mi=$('#xm')?.checked!==false,em=$('#xe')?.checked;
-  let s=`# PM Boot Camp study notebook\n\nExported ${today()} · Track: ${S.track.toUpperCase()}${S.examDate?` · Exam date: ${S.examDate}`:''}\n\n`;
+  let s=`# ${B.name}${B.org?' · '+B.org:''}: study notebook\n\nExported ${today()} · Track: ${TRACKS[S.track]||S.track}${S.examDate?` · Target date: ${S.examDate}`:''}\n\n`;
   s+=`## Progress\n\n| Module | Progress | Quiz best |\n|---|---|---|\n${M.map(m=>`| ${m.num}. ${m.title} | ${modPct(m)}% | ${S.quiz[m.id]?S.quiz[m.id].best+'%':'–'} |`).join('\n')}\n\n`;
   M.forEach(m=>{const n=(S.notes[m.id]||'').trim(),r=S.refl[m.id]||{},has=n||Object.values(r).some(v=>v&&v.trim());if(!has&&!em&&!t)return;
     s+=`## Module ${m.num}: ${m.title}\n\n`;
+    if(TK[m.id])s+=`### Key takeaways\n\n${TK[m.id].map(x=>'- '+x).join('\n')}\n\n`;
     if(n)s+=`### My notes\n\n${n}\n\n`;
     const rs=m.reflect.map((p,j)=>r[j]&&r[j].trim()?`**${p}**\n\n${r[j].trim()}\n`:'').filter(Boolean);if(rs.length)s+=`### Reflections\n\n${rs.join('\n')}\n`;
     if(t)s+=`### Key terms\n\n${m.terms.map(([a,b])=>`- **${a}**: ${b}`).join('\n')}\n\n`;});
@@ -347,6 +357,14 @@ function buildMD(){
   if(mi){const ms=Object.keys(S.missed).map(id=>QBY[id]).filter(Boolean);if(ms.length)s+=`## Questions to review\n\n${ms.map((q,i)=>`${i+1}. ${q.q}\n   - Best answer: ${q.o[q.a]}\n   - Why: ${q.x}`).join('\n')}\n\n`}
   if(f)s+=`## Formula sheet\n\n| Area | Measure | Formula |\n|---|---|---|\n${FORMULAS.map(x=>`| ${x[0]} | ${x[1]} | ${x[2]} |`).join('\n')}\n`;
   return s;
+}
+function buildReport(){
+  const done=M.filter(m=>modPct(m)===100).length,ds=domStats(),last=S.mocks[S.mocks.length-1];
+  return `${B.name} progress report (${today()})\nTrack: ${TRACKS[S.track]||S.track}${S.examDate?` · target ${S.examDate}`:''}\nModules complete: ${done} of ${M.length}\n\n`+
+   M.map(m=>`${String(m.num).padStart(2,' ')}. ${m.title}: ${modPct(m)}%${S.quiz[m.id]?`, quiz best ${S.quiz[m.id].best}%`:''}`).join('\n')+
+   `\n\nStrength by domain: ${['people','process','business'].map(k=>`${DOM[k]} ${ds[k][1]?pct(ds[k][0],ds[k][1])+'%':'n/a'}`).join(' · ')}`+
+   (last?`\nLatest practice exam: ${last.score}% on ${last.n} questions (${last.date})`:'')+
+   `\nReflections written: ${Object.values(S.refl).reduce((a,o)=>a+Object.values(o).filter(v=>v&&v.trim()).length,0)} · Flashcards mastered: ${TERMS().filter(c=>(S.cards[c.id]||0)>=4).length}`;
 }
 const csvQ=v=>'"'+String(v).replace(/"/g,'""')+'"';
 const buildCSV=()=>'Front,Back,Tags\n'+TERMS().map(c=>[c.t,c.d,c.mod==='mine'?'mine':'module'+byId[c.mod].num].map(csvQ).join(',')).join('\n');
@@ -396,6 +414,7 @@ document.addEventListener('click',e=>{
   if(c('[data-fstart]')){if(!$('#fdeck')){renderCards()}startCards();return}
   if(c('[data-flip]')&&FC&&!FC.flip){FC.flip=true;drawCard();return}
   if(x=c('[data-fr]')){rateCard(+x.dataset.fr);return}
+  if(c('[data-report]')){copyText(buildReport(),'Progress report copied');return}
   if(c('[data-copyformulas]')){copyText(FORMULAS.map(f=>`${f[0]} | ${f[1]}: ${f[2]} (${f[3]})`).join('\n'),'Formula sheet copied');return}
   if(x=c('[data-exp]')){const k=x.dataset.exp;if(k==='md-dl')download(`pm-bootcamp-notebook-${today()}.md`,buildMD(),'text/markdown');if(k==='md-copy')copyText(buildMD(),'Study guide copied');if(k==='csv-dl')download(`pm-bootcamp-flashcards-${today()}.csv`,buildCSV(),'text/csv');if(k==='csv-copy')copyText(buildCSV(),'Flashcards CSV copied');return}
   if(c('[data-addcard]')){const tt=$('#mct').value.trim(),dd=$('#mcd').value.trim();if(!tt||!dd){toast('Fill in both sides of the card.');return}S.mycards.push({t:tt,d:dd});save();renderNotebook();toast('Card added to your deck');return}
@@ -429,5 +448,8 @@ document.addEventListener('keydown',e=>{
   }
   if(FC&&(e.key===' '||e.key==='Enter')&&!FC.flip&&$('#fcard .card')){FC.flip=true;drawCard();e.preventDefault()}
 });
+(function(){const br=$('.brand');if(br){br.textContent=B.name;if(B.logo){const im=document.createElement('img');im.src=B.logo;im.alt='';im.style.cssText='height:28px;width:auto;vertical-align:middle;margin-right:10px';br.prepend(im)}}
+  if(B.primary&&/^#[0-9a-f]{3,8}$/i.test(B.primary))document.documentElement.style.setProperty('--cobalt',B.primary);
+  const f=$('#brandorg');if(f&&B.org)f.textContent=B.org+' · ';})();
 route();
 }

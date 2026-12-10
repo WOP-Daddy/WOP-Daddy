@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PM certification boot camp</title>
-<meta name="claude:search" content="A self-paced project management boot camp that prepares learners for the CAPM and PMP certification track. Fifteen modules with lessons, interactive labs such as a critical path calculator, earned value simulator and risk decision tree, reflection prompts, practice quizzes, flashcards, a timed mock exam and an exportable study notebook. Styled like an engineering datasheet with a Gantt-chart course roadmap.">
+<title>Project management foundations</title>
+<meta name="claude:search" content="A self-paced project management foundations course for onboarding new team members and refreshing experienced ones, as a precursor to CAPM or PMP certification. Fifteen modules with 60-second takeaways, with lessons, interactive labs such as a critical path calculator, earned value simulator and risk decision tree, reflection prompts, practice quizzes, flashcards, a timed mock exam and an exportable study notebook. Styled like an engineering datasheet with a Gantt-chart course roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -111,6 +111,10 @@ code{overflow-wrap:anywhere}
 .mnum{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--cob-ink);font-size:17px}
 .obj{columns:2 280px;column-gap:28px;padding-left:20px}
 .obj li{break-inside:avoid;margin-bottom:6px}
+.takeaways{background:var(--zone);border:1.5px solid var(--cobalt);border-radius:var(--r);padding:16px 20px 14px;margin:18px 0 8px}
+.takeaways h3{margin:0 0 8px;color:var(--cob-ink)}
+.takeaways ul{margin:0;padding-left:20px}
+.takeaways li{margin-bottom:6px}
 .lesson{border-top:1px solid var(--line);padding-top:8px;margin-top:28px}
 .lesson>h3{margin-top:14px}
 .lesson ul,.lesson ol{padding-left:22px}
@@ -242,22 +246,24 @@ table{font-size:13px}th,td{padding:6px 5px}
 </head>
 <body>
 <header class="strip">
-  <a class="brand" href="#home">PM Boot Camp</a>
+  <a class="brand" href="#home">PM Foundations</a>
   <nav class="nav" id="nav">
     <a href="#home" data-r="home">Roadmap</a>
     <a href="#modules" data-r="modules">Modules</a>
     <a href="#cards" data-r="cards">Flashcards</a>
-    <a href="#exam" data-r="exam">Mock exam</a>
+    <a href="#exam" data-r="exam">Practice exam</a>
     <a href="#formulas" data-r="formulas">Formulas</a>
     <a href="#notebook" data-r="notebook">Notebook</a>
   </nav>
 </header>
 <main id="view"><div class="band"><div class="wrap"><h1>PM certification boot camp</h1><p class="lede">Loading course modules…</p></div></div></main>
 <footer class="band"><div class="wrap">
-  <p>Independent study material for the PMI certification track. Not affiliated with, endorsed by or a product of the Project Management Institute. PMI, PMP, CAPM and PMBOK are registered marks of the Project Management Institute, Inc. Exam rules, fees and content outlines change: confirm current details on pmi.org before you apply.</p>
+  <p><span id="brandorg"></span>Foundation study material that prepares learners for the PMI certification track. Not affiliated with, endorsed by or a product of the Project Management Institute. PMI, PMP, CAPM and PMBOK are registered marks of the Project Management Institute, Inc. Exam rules, fees and content outlines change: confirm current details on pmi.org before you apply.</p>
   <p>Your progress and notes are saved in this browser only. Use Notebook → Backup to move them to another device.</p>
 </div></footer>
 <div class="toast" id="toast"></div>
+<script src="js/brand.js"></script>
+<script src="js/takeaways.js"></script>
 <script src="js/content-1.js"></script>
 <script src="js/content-2.js"></script>
 <script src="js/content-3.js"></script>

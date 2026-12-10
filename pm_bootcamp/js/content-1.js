@@ -14,9 +14,9 @@ objectives:[
 ],
 sections:[
 {h:'How this boot camp works', body:`
-<p>Every module follows the same loop, because the loop is what turns reading into recall under exam pressure:</p>
+<p>This course is a foundation. It gives new project professionals the vocabulary, judgment and core techniques of the discipline, and gives experienced people a structured refresher, before any formal certification course. Every module follows the same loop, because the loop is what turns reading into recall:</p>
 <ol>
-<li><b>Lessons.</b> College-level explanations with worked examples, exam lenses and practitioner notes. Tick "I've got this" when you can explain a section without looking.</li>
+<li><b>Takeaways and lessons.</b> Each module opens with its key points in 60 seconds, then college-level explanations with worked examples, exam lenses and practitioner notes. Tick "I've got this" when you can explain a section without looking.</li>
 <li><b>Labs.</b> Interactive drills on the keystone skills: critical path, earned value, risk analysis, contract math, agile metrics and many classification drills.</li>
 <li><b>Reflect.</b> Prompts that connect the concept to work you have done or will do. Writing is retrieval practice in disguise.</li>
 <li><b>Quiz.</b> Situational questions in the style of the exam, with an explanation for every answer. Missed questions are logged for later review.</li>
