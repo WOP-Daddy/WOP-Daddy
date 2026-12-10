@@ -53,7 +53,7 @@ function sequence(el,c,done){
 }
 
 /* ---------- Critical path ---------- */
-const CPM_EX=[{id:'A',n:'Gather requirements',d:3,p:''},{id:'B',n:'Design back end',d:4,p:'A'},{id:'C',n:'Design front end',d:2,p:'A'},{id:'D',n:'Build back end',d:5,p:'B'},{id:'E',n:'Build front end',d:3,p:'C'},{id:'F',n:'Integrate and test',d:2,p:'D,E'}];
+const CPM_EX=[{id:'A',n:'Teardown and lockout',d:3,p:''},{id:'B',n:'New edger foundations',d:4,p:'A'},{id:'C',n:'Rewire control panel',d:2,p:'A'},{id:'D',n:'Set and align edger',d:5,p:'B'},{id:'E',n:'Program PLC and optimizer',d:3,p:'C'},{id:'F',n:'Commission and test cut',d:2,p:'D,E'}];
 function cpmCalc(acts){
   const by={};acts.forEach(a=>{by[a.id]=a});
   for(const a of acts){ if(!a.id) return {err:'Every activity needs an ID.'}; if(!(a.d>=0)) return {err:`Activity ${a.id} needs a duration of zero or more.`};
@@ -92,7 +92,7 @@ function cpm(el,c,done){
     <h4>All paths</h4><ul>${paths.slice(0,12).map(p=>`<li>${p.p.join(' → ')}: <b>${p.l} days</b>${p.l===end?' (critical)':` (${end-p.l} days of slack on this path)`}</li>`).join('')}</ul>`;
   };
   const render=()=>{
-    el.innerHTML=`<p>Enter activities, durations (days) and predecessors (comma-separated IDs). The forward and backward passes update as you type. Start counting at day 0.</p>
+    el.innerHTML=`<p>The example is a saw-line upgrade during a planned shutdown: every day the line is down costs production, so the critical path is what you manage. Edit activities, durations (days) and predecessors (comma-separated IDs); the forward and backward passes update as you type. Start counting at day 0.</p>
     <div class="scroll"><table><thead><tr><th>ID</th><th>Description</th><th class="n">Duration</th><th>Predecessors</th><th></th></tr></thead><tbody>
     ${acts.map((a,i)=>`<tr data-row><td><input data-f="id" type="text" value="${esc(a.id)}" style="width:64px" aria-label="ID"></td><td><input data-f="n" type="text" value="${esc(a.n)}" style="width:100%;min-width:140px" aria-label="Description"></td><td class="n"><input data-f="d" type="number" min="0" value="${esc(a.d)}" style="width:80px" aria-label="Duration"></td><td><input data-f="p" type="text" value="${esc(a.p)}" style="width:96px" aria-label="Predecessors"></td><td><button class="btn sm" data-del="${i}" aria-label="Remove activity">✕</button></td></tr>`).join('')}
     </tbody></table></div>
@@ -116,7 +116,7 @@ function cpm(el,c,done){
 
 /* ---------- Three-point estimating ---------- */
 function pert(el,c,done){
-  el.innerHTML=`<p>Enter optimistic, most likely and pessimistic durations. Compare the beta (PERT) and triangular results and see the confidence ranges.</p>
+  el.innerHTML=`<p>Example: days to install a dry kiln. Crews have done it in 4 days, usually take 7, and once took 16 when parts arrived damaged. Change the estimates to see the beta (PERT) and triangular results and the confidence ranges.</p>
   <div class="row"><label class="f">Optimistic (O)<input id="po" type="number" value="4" min="0"></label><label class="f">Most likely (M)<input id="pm" type="number" value="7" min="0"></label><label class="f">Pessimistic (P)<input id="pp" type="number" value="16" min="0"></label></div><div id="pout"></div>`;
   const out=()=>{
     const O=val(el,'po'),M=val(el,'pm'),P=val(el,'pp'),o=el.querySelector('#pout');
@@ -137,7 +137,7 @@ function pert(el,c,done){
 /* ---------- Earned value ---------- */
 const EVM_PRESETS=[['Over budget, behind',100000,50000,40000,50000],['Under budget, ahead',100000,50000,60000,52000],['On plan',100000,50000,50000,50000],['Ahead but overspending',200000,80000,90000,110000]];
 function evm(el,c,done){
-  el.innerHTML=`<p>Set the budget at completion and the three status-date values. Every earned value measure updates with a plain-language reading. Use the drill at the end to test yourself.</p>
+  el.innerHTML=`<p>Example: a $100,000 kiln control retrofit. Set the budget at completion and the three status-date values; every earned value measure updates with a plain-language reading. Use the drill at the end to test yourself.</p>
   <div class="row" style="gap:6px">${EVM_PRESETS.map((p,i)=>`<button class="btn sm" data-pre="${i}">${esc(p[0])}</button>`).join('')}</div>
   <div class="ctrl" style="margin:12px 0">
   <label class="f">BAC (total budget)<input id="eb" type="number" min="0" step="1000" value="100000"></label>
@@ -201,7 +201,7 @@ function control(el,c,done){
   let order=shuffle(CC.map((s,i)=>i)),pos=0,ans=null,right=0,seen=0,ro=null;
   const render=()=>{
     const i=order[pos],s=CC[i],d=ccData(s,i);
-    el.innerHTML=`<p>Mean 50, control limits at ±3σ (44 and 56), customer specification limits at 42 and 58. Is this process in control?</p>
+    el.innerHTML=`<p>Rough-sawn board thickness sampled at the edger: target 50 mm, control limits at ±3σ (44 and 56 mm), customer specification limits at 42 and 58 mm. Is the sawing process in control?</p>
     <div class="fig" id="ccf" style="min-height:280px"><svg id="ccs" role="img" aria-label="Control chart"></svg></div>
     <div class="row" style="gap:6px">${opts.map((o,j)=>`<button class="btn sm ${ans===j?'pri':''}" data-cc="${j}" ${ans!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
     ${ans!=null?`<div class="fb ${ans===s.k?'good':'bad'}"><b>${ans===s.k?'Correct.':'Not quite. Answer: '+esc(opts[s.k])+'.'}</b> ${esc(s.why)}</div><div class="row"><button class="btn pri sm" data-ccn>Next chart</button><span class="small">${right} of ${seen} right</span></div>`:''}`;
@@ -240,7 +240,7 @@ function channels(el,c,done){
 /* ---------- Probability and impact matrix ---------- */
 const PS=[.1,.3,.5,.7,.9],IS=[.05,.1,.2,.4,.8];
 function pim(el,c,done){
-  const risks=[['Key supplier delivers late',3,3],['Lead architect leaves',1,4],['Regulation changes scope',2,2],['Cloud costs exceed estimate',3,1],['Pilot users reject new workflow',2,3],['Data migration errors',4,2]];
+  const risks=[['Transformer and switchgear deliver late',3,3],['Experienced head filer retires mid-project',1,4],['New air-permit rules change kiln scope',2,2],['Steel prices raise building cost',3,1],['Sawyers resist the new optimizer',2,3],['Scanner calibration errors at commissioning',4,2]];
   const zone=s=>s>=.18?['High','var(--bad)']:s>=.05?['Medium','var(--warn)']:['Low','var(--good)'];
   const render=()=>{
     const scored=risks.map((r,i)=>({i,n:r[0],p:r[1],im:r[2],s:PS[r[1]]*IS[r[2]]})).sort((a,b)=>b.s-a.s);
@@ -249,7 +249,7 @@ function pim(el,c,done){
     el.querySelector('#pimg').innerHTML=`<div class="heat">${grid}</div><p class="small" style="margin-top:6px">Rows: probability. Columns: impact. Zones (set in the risk management plan): high ≥ 0.18, medium 0.05–0.17, low &lt; 0.05.</p>`;
     el.querySelector('#pimt').innerHTML=`<table><thead><tr><th>Priority</th><th>Risk</th><th class="n">Score</th></tr></thead><tbody>${scored.map((x,k)=>{const [z,col]=zone(x.s);return `<tr><td>${k+1}</td><td>${x.i+1}. ${esc(x.n)}</td><td class="n" style="color:${col};font-weight:700">${x.s.toFixed(3)} ${z}</td></tr>`}).join('')}</tbody></table>`;
   };
-  el.innerHTML=`<p>Rate each risk's probability and impact. The matrix and priority list re-sort instantly. High risks get responses and owners; low risks go to the watch list.</p>
+  el.innerHTML=`<p>Risks for a greenfield mill build. Rate each risk's probability and impact. The matrix and priority list re-sort instantly. High risks get responses and owners; low risks go to the watch list.</p>
   <div class="scroll"><table><thead><tr><th>#</th><th>Risk</th><th>Probability</th><th>Impact</th></tr></thead><tbody>
   ${risks.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r[0])}</td><td><select data-r="${i}" data-k="1" aria-label="Probability">${PS.map((v,j)=>`<option value="${j}" ${j===r[1]?'selected':''}>${v}</option>`).join('')}</select></td><td><select data-r="${i}" data-k="2" aria-label="Impact">${IS.map((v,j)=>`<option value="${j}" ${j===r[2]?'selected':''}>${v}</option>`).join('')}</select></td></tr>`).join('')}
   </tbody></table></div><div class="grid2" style="margin-top:14px"><div id="pimg"></div><div id="pimt" class="scroll"></div></div>`;
@@ -259,14 +259,14 @@ function pim(el,c,done){
 
 /* ---------- Decision tree / EMV ---------- */
 function emv(el,c,done){
-  const T=[{n:'Build in-house',cost:100000,o:[['Strong demand',.6,250000],['Weak demand',.4,80000]]},{n:'Upgrade existing',cost:50000,o:[['Strong demand',.6,150000],['Weak demand',.4,60000]]}];
+  const T=[{n:'Buy a new continuous kiln',cost:2000000,o:[['Strong lumber market',.6,5000000],['Weak lumber market',.4,1600000]]},{n:'Rebuild the existing batch kiln',cost:1000000,o:[['Strong lumber market',.6,3000000],['Weak lumber market',.4,1200000]]}];
   const render=()=>{
     const ev=T.map(t=>t.o.reduce((s,o)=>s+o[1]*o[2],0)-t.cost),best=ev.indexOf(Math.max(...ev));
     el.querySelector('#emvo').innerHTML=T.map((t,i)=>{const ps=t.o.reduce((s,o)=>s+o[1],0);return `<div class="panel" style="margin-bottom:10px;${i===best?'border:2px solid var(--good)':''}"><b>${esc(t.n)}</b>: ${t.o.map(o=>`${Math.round(o[1]*100)}% × ${money(o[2])} = ${money(o[1]*o[2])}`).join(' + ')} − cost ${money(t.cost)} = <b style="color:${i===best?'var(--good)':'inherit'}">${money(ev[i])}</b>${i===best?' · best choice':''}${Math.abs(ps-1)>.001?`<div class="fb bad">Probabilities add to ${Math.round(ps*100)}%; they should add to 100%.</div>`:''}</div>`}).join('');
   };
-  el.innerHTML=`<p>A decision tree compares options under uncertainty. For each option: EMV = Σ (probability × payoff) − cost of the decision. Edit any value.</p>
-  ${T.map((t,i)=>`<div class="panel" style="margin-bottom:12px"><div class="ctrl"><label class="f">Option ${i+1}<input type="text" data-t="${i}" data-f="n" value="${esc(t.n)}"></label><label class="f">Cost of this choice<input type="number" step="1000" data-t="${i}" data-f="cost" value="${t.cost}"></label></div>
-  ${t.o.map((o,j)=>`<div class="ctrl"><label class="f">Outcome<input type="text" data-t="${i}" data-o="${j}" data-f="0" value="${esc(o[0])}"></label><label class="f">Probability (0–1)<input type="number" step="0.05" min="0" max="1" data-t="${i}" data-o="${j}" data-f="1" value="${o[1]}"></label><label class="f">Payoff<input type="number" step="1000" data-t="${i}" data-o="${j}" data-f="2" value="${o[2]}"></label></div>`).join('')}</div>`).join('')}
+  el.innerHTML=`<p>Should the mill buy a new continuous kiln or rebuild its batch kiln? Payoffs are extra margin over five years, and the lumber market is the uncertainty. A decision tree compares options under uncertainty. For each option: EMV = Σ (probability × payoff) − cost of the decision. Edit any value.</p>
+  ${T.map((t,i)=>`<div class="panel" style="margin-bottom:12px"><div class="ctrl"><label class="f">Option ${i+1}<input type="text" data-t="${i}" data-f="n" value="${esc(t.n)}"></label><label class="f">Cost of this choice<input type="number" step="50000" data-t="${i}" data-f="cost" value="${t.cost}"></label></div>
+  ${t.o.map((o,j)=>`<div class="ctrl"><label class="f">Outcome<input type="text" data-t="${i}" data-o="${j}" data-f="0" value="${esc(o[0])}"></label><label class="f">Probability (0–1)<input type="number" step="0.05" min="0" max="1" data-t="${i}" data-o="${j}" data-f="1" value="${o[1]}"></label><label class="f">Payoff<input type="number" step="1000" data-t="${i}" data-o="${j}" data-f="2" value="${o[2]}" step="50000"></label></div>`).join('')}</div>`).join('')}
   <h4>Result</h4><div id="emvo"></div><p class="small">For threats, payoffs are negative and the "best" option is the least negative. EMV assumes the organization is risk-neutral; a risk-averse sponsor may still prefer a lower-variance option.</p>`;
   el.addEventListener('input',e=>{const x=e.target;if(x.dataset.t==null)return;const t=T[+x.dataset.t];if(x.dataset.o!=null){const f=+x.dataset.f;t.o[+x.dataset.o][f]=f===0?x.value:parseFloat(x.value)||0}else t[x.dataset.f]=x.dataset.f==='n'?x.value:parseFloat(x.value)||0;render();done()});
   render();
@@ -274,7 +274,7 @@ function emv(el,c,done){
 
 /* ---------- FPIF / PTA ---------- */
 function pta(el,c,done){
-  el.innerHTML=`<p>Fixed price incentive fee contract. Change the actual cost to see how savings and overruns are shared, where the point of total assumption sits, and when the ceiling bites.</p>
+  el.innerHTML=`<p>A kiln vendor's fixed price incentive fee contract for installation. Change the actual cost to see how savings and overruns are shared, where the point of total assumption sits, and when the ceiling bites.</p>
   <div class="ctrl"><label class="f">Target cost<input id="tc" type="number" step="1000" value="100000"></label><label class="f">Target fee<input id="tf" type="number" step="1000" value="10000"></label><label class="f">Ceiling price<input id="cp" type="number" step="1000" value="120000"></label><label class="f">Buyer share %<input id="bs" type="number" min="1" max="99" value="70"></label></div>
   <label class="f" style="margin-top:14px">Actual cost: <span id="acv"></span><input id="ac" type="range" min="60000" max="140000" step="1000" value="90000"></label><div id="ptao"></div>`;
   const out=()=>{
@@ -297,7 +297,7 @@ function pta(el,c,done){
 const BD={healthy:{t:'Healthy sprint',done:[2,4,5,4,3,5,4,5,4,4],add:[]},cliff:{t:'Flat, then a cliff',done:[0,1,0,0,2,0,3,8,12,10],add:[]},scope:{t:'Scope added mid-sprint',done:[3,4,4,3,4,4,3,4,3,4],add:[[4,10]]}};
 function burndown(el,c,done){
   let cur='healthy';
-  el.innerHTML=`<p>A 10-day sprint with a 40-point commitment. Pick a pattern or edit the points completed each day, then read the chart.</p>
+  el.innerHTML=`<p>The mill's production-reporting software team runs 10-day sprints; this one has a 40-point commitment. Pick a pattern or edit the points completed each day, then read the chart.</p>
   <div class="row" style="gap:6px">${Object.entries(BD).map(([k,v])=>`<button class="btn sm" data-bd="${k}">${v.t}</button>`).join('')}</div>
   <div class="row" style="gap:4px;margin-top:10px" id="bdin"></div>
   <div class="fig" id="bdf" style="min-height:280px"><svg id="bds" role="img" aria-label="Sprint burndown chart"></svg></div><div id="bdr"></div>

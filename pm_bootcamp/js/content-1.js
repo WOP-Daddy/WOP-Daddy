@@ -22,6 +22,7 @@ sections:[
 <li><b>Quiz.</b> Situational questions in the style of the exam, with an explanation for every answer. Missed questions are logged for later review.</li>
 <li><b>Flashcards and notebook.</b> Every key term feeds a spaced-repetition deck. Your notes, reflections and highlights export as a study guide or an Anki/Quizlet deck.</li>
 </ol>
+<p>Examples throughout come from sawmill and timber projects: shutdowns, kiln and saw-line upgrades, greenfield mills and equipment contracts. The ideas apply to any industry.</p>
 <p><b>New to project management?</b> Go in order. Do every lab and every reflection; they build the vocabulary the later modules assume.</p>
 <p><b>Experienced practitioner?</b> Take the diagnostic on the Mock exam page first, then go straight to the quizzes of each module. Read only the lessons behind the questions you miss. Your biggest risk is answering "how we do it at my company" instead of "how PMI says it should be done".</p>
 <div class="tip"><p>Highlight any sentence in a lesson and a button appears to drop it into your notes for that module. Your notes panel sits on the right (or behind the Notes button on smaller screens).</p></div>`},
@@ -127,10 +128,10 @@ sections:[
 <p>A <b>project</b> is a temporary endeavor undertaken to create a unique product, service or result. Two words carry the definition:</p>
 <ul>
 <li><b>Temporary</b> means a definite beginning and end, not short. A project ends when its objectives are met, when it is terminated because they cannot be met, when the need no longer exists, or when funding or resources run out. The <i>result</i> may last for decades.</li>
-<li><b>Unique</b> means the deliverable has not been produced in exactly this way before, even if it contains repetitive elements (the tenth store fit-out still has a unique site, team and constraints).</li>
+<li><b>Unique</b> means the deliverable has not been produced in exactly this way before, even if it contains repetitive elements (the tenth mill built from the same template still has a unique site, crew, permits and log supply).</li>
 </ul>
 <p>Projects are elaborated <b>progressively</b>: plans become more detailed as information improves. They exist to create <b>value</b> and are triggered by needs such as market demand, a strategic opportunity, a customer request, a technological advance, a legal requirement or a social need.</p>
-<p><b>Operations</b> are ongoing and repetitive (payroll, manufacturing, help desk). Projects frequently hand their outputs to operations at closure, which is why transition planning matters.</p>`},
+<p><b>Operations</b> are ongoing and repetitive (log-yard scaling, running the planer mill, payroll). Projects frequently hand their outputs to operations at closure (a new kiln is handed to the kiln operators), which is why transition planning matters.</p>`},
 {h:'Projects, programs and portfolios', body:`
 <div class="scroll"><table>
 <thead><tr><th></th><th>Project</th><th>Program</th><th>Portfolio</th></tr></thead>
@@ -161,7 +162,7 @@ sections:[
 {h:'The project environment: EEFs and OPAs', body:`
 <p><b>Enterprise environmental factors (EEFs)</b> are conditions not under the team's control that influence, constrain or direct the project. They can be internal (culture, infrastructure, existing resources, employee capability) or external (market conditions, regulations, social and cultural influences, physical environment, commercial databases).</p>
 <p><b>Organizational process assets (OPAs)</b> are the plans, processes, policies, procedures and knowledge bases specific to the performing organization: templates, checklists, past project files, lessons learned repositories, issue and defect databases.</p>
-<div class="ex"><p>A government regulation on data privacy is an <b>EEF</b>. Your company's standard risk register template is an <b>OPA</b>. Organizational culture is an EEF (you cannot simply change it); the company's change control procedure is an OPA.</p></div>
+<div class="ex"><p>An air-emissions condition in the kiln permit is an <b>EEF</b>. Your company's standard risk register template is an <b>OPA</b>. Organizational culture is an EEF (you cannot simply change it); the company's change control procedure is an OPA.</p></div>
 <div class="lens"><p>Shortcut: if the team could open it as a document or reuse it from a previous project, it is probably an OPA. If it is a condition you must work within, it is an EEF.</p></div>`},
 {h:'Life cycles and development approaches', body:`
 <p>A <b>project life cycle</b> is the series of phases a project passes through. A <b>development approach</b> is the means used to create and evolve the product within that life cycle.</p>
@@ -188,25 +189,25 @@ labs:[
 {type:'sorter', title:'Project, program, portfolio or operations?', intro:'Classify each piece of work.',
 buckets:['Project','Program','Portfolio','Operations'],
 items:[
-['Building a new distribution warehouse',0,'Temporary and unique with a defined end.'],
-['Monthly payroll processing',3,'Ongoing and repetitive: operations.'],
-['A city\'s smart-transit initiative coordinating fare system, app and bus-lane projects for shared ridership benefits',1,'Related projects managed together for combined benefits.'],
-['An executive committee deciding which of 40 proposals to fund this year',2,'Selecting and balancing work against strategy is portfolio management.'],
-['Upgrading a hospital\'s electronic records system to a new version',0,'Temporary effort with a unique result.'],
-['Help desk answering customer tickets',3,'Ongoing service delivery.'],
-['Running a one-off national census for this year',0,'Temporary and unique, even though it is very large.'],
-['Managing all IT investments, maintenance and initiatives to support the five-year strategy',2,'A mix of projects, programs and operations aligned to strategy.']
+['Building a new planer mill at an existing site',0,'Temporary and unique with a defined end.'],
+['Daily log-yard scaling and inventory',3,'Ongoing and repetitive: operations.'],
+['A modernization initiative coordinating saw-line, kiln and energy projects across several mills for shared output gains',1,'Related projects managed together for combined benefits.'],
+['A capital committee deciding which of 40 mill upgrade proposals to fund this year',2,'Selecting and balancing work against strategy is portfolio management.'],
+['Replacing the headrig with a new scanning and optimizing system',0,'Temporary effort with a unique result.'],
+['Running the planer mill on three shifts',3,'Ongoing production.'],
+['Rebuilding a sawmill after a fire',0,'Temporary and unique, even though it is very large.'],
+['Managing all capital investments, maintenance and initiatives across the company\'s mills to support the five-year strategy',2,'A mix of projects, programs and operations aligned to strategy.']
 ]},
 {type:'sorter', title:'EEF or OPA?', intro:'Is each item an enterprise environmental factor or an organizational process asset?',
 buckets:['EEF','OPA'],
 items:[
-['New industry safety regulation',0,'External condition the team must comply with.'],
+['New combustible wood-dust safety regulation',0,'External condition the team must comply with.'],
 ['Lessons learned repository from past projects',1,'A knowledge base owned by the organization.'],
 ['Organizational culture that discourages risk taking',0,'Internal condition outside the team\'s direct control.'],
 ['Standard work breakdown structure template',1,'Template = process asset.'],
-['Currency exchange rates',0,'Market conditions are external EEFs.'],
+['Lumber and log market prices',0,'Market conditions are external EEFs.'],
 ['Company change control procedure',1,'A defined procedure is a process asset.'],
-['Geographic distribution of team members',0,'Internal EEF affecting how the team works.'],
+['Remote mill site with a small local labor pool',0,'A condition the project must work within.'],
 ['Historical cost data from completed projects',1,'Organizational knowledge base.']
 ]}
 ],
@@ -231,14 +232,14 @@ terms:[
 ['Sponsor','Person or group who provides resources and support for the project and is accountable for enabling success.']
 ],
 quiz:[
-{q:'A company runs the same quarterly financial close every three months. Which BEST describes this work?',o:['A project, because it has a start and end each quarter','A program of quarterly projects','Operations, because it is ongoing and repetitive','A portfolio component'],a:2,x:'Although each cycle has dates, the work is repetitive and ongoing, which defines operations.'},
+{q:'A mill runs the same planned maintenance shutdown every quarter, following an identical checklist. Which BEST describes this work?',o:['A project, because it has a start and end each quarter','A program of quarterly projects','Operations, because it is ongoing and repetitive','A portfolio component'],a:2,x:'Although each shutdown has dates, the same routine work is repeated, which defines operations. A one-off shutdown to install new equipment would be a project.'},
 {q:'You are managing a project in a functional organization. A team member\'s functional manager wants to pull them onto another assignment. What is MOST likely true?',o:['You can deny the request because you control the team','The functional manager holds most of the authority over the resource','The sponsor must sign off on any resource change','The PMO will decide'],a:1,x:'In functional (and weak matrix) organizations the functional manager controls resources; the PM must negotiate.'},
 {q:'Which is an example of an organizational process asset?',o:['Government labor law','Market demand for the product','The company\'s lessons learned repository','Available skills in the local labor market'],a:2,x:'Lessons learned repositories are organizational knowledge bases, a type of OPA. The others are EEFs.'},
 {q:'An organization wants to ensure its projects collectively support its strategic objectives and to stop funding misaligned work. Which discipline addresses this?',o:['Project management','Program management','Portfolio management','Operations management'],a:2,x:'Portfolio management selects, prioritizes and balances work against strategy.'},
-{q:'Requirements for a new mobile app are uncertain and the customer wants to see working features frequently. Which development approach fits BEST?',o:['Predictive','Adaptive','Waterfall with a long design phase','Fixed-scope predictive with phase gates only'],a:1,x:'High uncertainty, high change and frequent feedback favour an adaptive (agile) approach.'},
+{q:'Requirements for a new shift-supervisor app are uncertain and supervisors want to see working features frequently. Which development approach fits BEST?',o:['Predictive','Adaptive','Waterfall with a long design phase','Fixed-scope predictive with phase gates only'],a:1,x:'High uncertainty, high change and frequent feedback favour an adaptive (agile) approach.'},
 {q:'Which PMO type provides templates, training and best practices but requires little compliance?',o:['Directive','Controlling','Supportive','Projectized'],a:2,x:'A supportive PMO plays a consultative role with a low degree of control.'},
 {q:'What makes a project "temporary"?',o:['It lasts less than one year','It has a definite beginning and end','Its deliverables are short-lived','Its team is made up of contractors'],a:1,x:'Temporary refers to a definite start and end, not to duration or to the longevity of the result.'},
-{q:'A construction company must build a hospital wing and also install a new clinical software suite whose requirements will evolve with clinician feedback. Which approach is MOST appropriate?',o:['Fully predictive','Fully agile','Hybrid','No formal approach'],a:2,x:'The stable construction scope suits predictive; the evolving software suits adaptive. Combining them is a hybrid approach.'},
+{q:'A company must build a new kiln building and also roll out production-tracking software whose requirements will evolve with feedback from shift supervisors. Which approach is MOST appropriate?',o:['Fully predictive','Fully agile','Hybrid','No formal approach'],a:2,x:'The stable construction scope suits predictive; the evolving software suits adaptive. Combining them is a hybrid approach.'},
 {q:'At a phase-end review, the sponsor decides the business case is no longer valid. What should happen?',o:['Complete the current phase and then reassess','Continue because the project charter is approved','The project may be terminated at the phase gate','The PM should revise the business case to keep it alive'],a:2,x:'Phase gates exist precisely to make continue/modify/stop decisions. A project ends when its need no longer exists.'}
 ]
 });
@@ -291,7 +292,7 @@ sections:[
 <div class="tip"><p>"VUCA" (volatility, uncertainty, complexity, ambiguity) is a handy shorthand for the uncertainty domain. Ambiguity is unclear meaning; uncertainty is unknown outcomes; volatility is rapid, unpredictable change; complexity is many interacting parts.</p></div>`},
 {h:'The value delivery system', body:`
 <p>Projects do not exist for their own sake. PMI describes a <b>value delivery system</b>: strategy drives portfolios, programs and projects; these produce <b>outputs</b> (deliverables) that enable <b>outcomes</b> (changed capabilities or behaviours) that create <b>benefits</b> (measurable gains) and ultimately <b>value</b> for the organization and its stakeholders.</p>
-<div class="ex"><p>Output: a new self-service web portal. Outcome: customers now resolve billing questions themselves. Benefit: call volume drops 30%, saving $400k a year. Value: lower cost to serve and higher customer satisfaction, supporting the strategy.</p></div>
+<div class="ex"><p>Output: a new optimizing edger with a board scanner. Outcome: operators run the optimized cut solution on every board. Benefit: lumber recovery rises 3%, about 1.35 MMBF more lumber a year from the same logs at a 45 MMBF mill. Value: higher margin per log and less waste, supporting the strategy.</p></div>
 <p>Governance and feedback loops connect the layers: information from operations and benefits tracking informs future strategy and portfolio decisions.</p>`},
 {h:'Tailoring and models, methods, artifacts', body:`
 <p><b>Tailoring</b> is the deliberate adaptation of the approach, governance and processes to suit the environment and the work. A typical tailoring process: select an initial development approach, tailor for the organization, tailor for the project, then implement ongoing improvement (retrospectives and lessons learned).</p>
@@ -308,7 +309,7 @@ items:[
 ['Mid-project, the team re-checks that the planned features still support the business case',3,'Continually evaluating alignment with business value.'],
 ['The PM realizes that shortening testing will increase support costs after launch',4,'Seeing how parts of the system interact over time.'],
 ['A small internal project uses a one-page charter instead of the full corporate template',6,'Adapting process to context.'],
-['A training and communication plan helps nurses adopt a new workflow',11,'Enabling people to change and reach the future state.'],
+['A training and communication plan helps sawyers adopt a new optimizer workflow',11,'Enabling people to change and reach the future state.'],
 ['The team drafts a working agreement on core hours and decision rules',1,'Building a collaborative team environment.'],
 ['After a failed launch, the team runs a retrospective and pivots its release approach',10,'Learning and recovering from setbacks.'],
 ['Defects are prevented through peer reviews rather than caught at the end',7,'Building quality into processes.'],
@@ -336,7 +337,7 @@ terms:[
 ['Stewardship','Acting with integrity, care, trustworthiness and compliance, within and outside the organization.']
 ],
 quiz:[
-{q:'A project delivers a new inventory system on time and on budget, but warehouse staff keep using spreadsheets and stock errors do not fall. What has the project failed to achieve?',o:['Its outputs','Its outcomes and benefits','Its schedule baseline','Its quality control'],a:1,x:'The output (the system) exists, but the outcome (changed behaviour) and benefit (fewer errors) were not realized. This points to the change and value principles.',d:'business'},
+{q:'A project delivers a new log-yard inventory system on time and on budget, but yard crews keep using paper tally sheets and inventory errors do not fall. What has the project failed to achieve?',o:['Its outputs','Its outcomes and benefits','Its schedule baseline','Its quality control'],a:1,x:'The output (the system) exists, but the outcome (changed behaviour) and benefit (fewer errors) were not realized. This points to the change and value principles.',d:'business'},
 {q:'Your company\'s methodology requires 22 documents. Your project is a two-week, low-risk internal improvement. What should you do?',o:['Produce all 22 documents to stay compliant','Skip all documentation because the project is small','Tailor the methodology with the PMO to use the documents that add value','Ask the sponsor to cancel the methodology'],a:2,x:'Tailoring adapts process to context, working within governance (with the PMO) rather than ignoring it.'},
 {q:'Which performance domain is MOST concerned with establishing reliable status information that supports timely decisions?',o:['Planning','Delivery','Measurement','Project work'],a:2,x:'The measurement domain covers assessing performance and acting to maintain acceptable performance.'},
 {q:'A PM notices that accelerating construction will compress the commissioning window and raise safety risk for operations staff. Which principle is the PM applying?',o:['Tailoring','Systems thinking','Stewardship','Leadership'],a:1,x:'Recognizing how changes in one part ripple through the whole system is systems thinking.'},
@@ -424,15 +425,15 @@ sections:[
 <p>Even a <b>terminated</b> project must be closed: document why, archive what was done and capture lessons.</p>`}
 ],
 labs:[
-{type:'sequence', title:'Run a change request', intro:'A customer asks to change a material specification in a predictive construction project. Put the steps in the correct order, then check.',
+{type:'sequence', title:'Run a change request', intro:'During construction of a greenfield mill, the owner asks to change the kiln door specification. Put the steps in the correct order, then check.',
 items:['Change request is documented and logged','Impact on scope, schedule, cost, quality and risk is analysed','Request goes to the change control board','CCB approves the change','Baselines and plan components are updated','Decision is communicated to stakeholders','Change is implemented and verified']},
 {type:'sorter', title:'Data, information or report?', intro:'Classify each item along the monitoring chain.',
 buckets:['Work performance data','Work performance information','Work performance report'],
 items:[
-['Actual cost to date is $84,000',0,'A raw measurement.'],
+['Actual cost of the kiln foundations to date is $84,000',0,'A raw measurement.'],
 ['The project is 9% over budget for the work completed',1,'Data compared to the plan.'],
 ['Monthly dashboard sent to the steering committee',2,'Compiled for decision makers.'],
-['37 defects were logged this week',0,'Raw observation.'],
+['37 boards were logged out of thickness tolerance this shift',0,'Raw observation.'],
 ['SPI of 0.92 indicates we are behind schedule',1,'Analysed in context.'],
 ['Executive status memo with forecasts and recommendations',2,'A report.']
 ]}
@@ -469,7 +470,7 @@ quiz:[
 {q:'A project is terminated halfway through because the market collapsed. What should the project manager do?',o:['Release the team immediately and move on','Perform closing activities including documenting the reasons and lessons learned','Continue until the deliverables are complete','Wait for a new business case'],a:1,x:'Terminated projects are still closed formally: reasons documented, records archived, lessons captured, resources released.'},
 {q:'In an agile project, the customer requests a new feature mid-sprint. What should the team do?',o:['Stop the sprint and start planning again','Add it to the product backlog for the product owner to prioritize','Submit a change request to the CCB','Add it to the current sprint because the customer asked'],a:1,x:'Agile embraces change through the backlog. The product owner prioritizes it; the current sprint goal is protected.'},
 {q:'Which document set forms the scope baseline?',o:['Project charter, WBS and requirements documentation','Scope statement, WBS and WBS dictionary','Scope management plan and requirements traceability matrix','WBS and schedule baseline'],a:1,x:'The scope baseline is the approved scope statement, WBS and WBS dictionary.'},
-{q:'The team keeps rediscovering how to configure a tricky test rig because the expert left. Which practice would BEST prevent this?',o:['Writing a longer status report','Managing project knowledge, including capturing tacit knowledge through pairing and documentation','Adding the issue to the risk register only','Escalating to the PMO'],a:1,x:'Manage Project Knowledge addresses both explicit and tacit knowledge, so expertise is shared rather than lost.'}
+{q:'Each mill start-up team keeps rediscovering how to tune the kiln controls because the commissioning expert left. Which practice would BEST prevent this?',o:['Writing a longer status report','Managing project knowledge, including capturing tacit knowledge through pairing and documentation','Adding the issue to the risk register only','Escalating to the PMO'],a:1,x:'Manage Project Knowledge addresses both explicit and tacit knowledge, so expertise is shared rather than lost.'}
 ]
 });
 
@@ -536,26 +537,26 @@ sections:[
 <li><b>Minimum viable product (MVP)</b>: the smallest product that lets you learn from real users. <b>Minimum business increment (MBI)</b> or minimum marketable feature: the smallest unit that delivers value.</li>
 <li><b>Backlog refinement</b> (grooming) is the ongoing activity of adding detail, estimates and order to backlog items.</li>
 </ul>
-<div class="ex"><p><b>Weak:</b> "The system shall export data."<br><b>Better:</b> "As a finance analyst, I want to export the monthly ledger as CSV so that I can reconcile it in our accounting tool." <br><b>Acceptance:</b> Given a closed month, when I click Export, then a CSV with all posted entries downloads within 10 seconds.</p></div>`}
+<div class="ex"><p><b>Weak:</b> "The system shall show downtime."<br><b>Better:</b> "As a shift supervisor, I want to see stopped minutes by machine for my shift so that I can target the biggest losses first."<br><b>Acceptance:</b> Given a completed shift, when I open the downtime view, then each machine shows its total stopped minutes and top three causes, within 5 seconds.</p></div>`}
 ],
 labs:[
 {type:'sorter', title:'Which process is happening?', intro:'Classify each situation.',
 buckets:['Control Quality','Validate Scope','Control Scope'],
 items:[
-['The QA lead runs test scripts on the payroll module before the demo',0,'Internal verification of correctness.'],
-['The client signs an acceptance form for the training materials',1,'Formal customer acceptance.'],
-['The PM compares the delivered features against the scope baseline and finds an unapproved extra report',2,'Monitoring scope and detecting creep.'],
+['The controls engineer runs test sequences on the sorter PLC logic before the owner walkthrough',0,'Internal verification of correctness.'],
+['The mill owner signs the acceptance certificate for the commissioned kiln',1,'Formal customer acceptance.'],
+['The PM compares installed equipment against the scope baseline and finds an unapproved extra conveyor',2,'Monitoring scope and detecting creep.'],
 ['An inspector measures concrete strength samples',0,'Checking conformance to quality requirements.'],
 ['The sponsor reviews the deliverable against acceptance criteria and accepts it',1,'Acceptance by the sponsor.'],
-['The PM analyses the scope impact of a requested new interface and submits a change request',2,'Managing changes to the scope baseline.']
+['The PM analyses the scope impact of a requested second trimmer saw and submits a change request',2,'Managing changes to the scope baseline.']
 ]},
 {type:'sorter', title:'Spot the INVEST problem', intro:'Each user story violates one INVEST quality. Which one?',
 buckets:['Independent','Valuable','Estimable','Small','Testable'],
 items:[
 ['"As a user, I want the system to be fast."',4,'No measurable condition to test against.'],
 ['"As a developer, I want to refactor the database layer."',1,'No stated benefit to a user or the business.'],
-['"As a customer, I want a complete online store with payments, reviews, loyalty and returns."',3,'That is an epic; it should be split.'],
-['"As a buyer, I want checkout step 2, which only works after story 41 and 42 ship together."',0,'Tightly coupled to other stories.'],
+['"As a mill manager, I want a complete production system with scanning, grading, tally, maintenance and reporting."',3,'That is an epic; it should be split.'],
+['"As a grader, I want the grade screen part 2, which only works once stories 41 and 42 ship together."',0,'Tightly coupled to other stories.'],
 ['"As an analyst, I want AI insights on everything." (nobody can say what it involves)',2,'Too vague to estimate.']
 ]}
 ],
@@ -584,10 +585,10 @@ terms:[
 ['Rolling wave planning','Planning near-term work in detail and future work at a higher level.']
 ],
 quiz:[
-{q:'A team member suggests adding an animation to the dashboard because "the client will love it". It was not in the requirements. This is an example of:',o:['Scope creep','Gold plating','Progressive elaboration','Rolling wave planning'],a:1,x:'Gold plating is the team adding unrequested extras. Scope creep is uncontrolled expansion typically driven by requests.'},
+{q:'A millwright suggests adding an extra walkway to the kiln because "the owner will love it". It was not in the requirements. This is an example of:',o:['Scope creep','Gold plating','Progressive elaboration','Rolling wave planning'],a:1,x:'Gold plating is the team adding unrequested extras. Scope creep is uncontrolled expansion typically driven by requests.'},
 {q:'The customer has just inspected and formally accepted a deliverable. Which process was performed?',o:['Control Quality','Validate Scope','Control Scope','Define Scope'],a:1,x:'Formal acceptance of deliverables by the customer or sponsor is Validate Scope.'},
 {q:'Which statement about the WBS is TRUE?',o:['It lists project activities in sequence','It is organized around deliverables and contains 100% of the project work','It is created by the sponsor before the charter','It contains only the work of external vendors'],a:1,x:'The WBS is deliverable-oriented and follows the 100% rule. Activities and sequencing belong to the schedule.'},
-{q:'You need input from 300 field technicians across six countries about tool requirements. Which technique is MOST efficient?',o:['One-on-one interviews','Focus groups','Questionnaires and surveys','Job shadowing'],a:2,x:'Surveys collect information quickly from large, geographically dispersed groups.'},
+{q:'You need input from 300 equipment operators across ten mills about requirements for a new maintenance app. Which technique is MOST efficient?',o:['One-on-one interviews','Focus groups','Questionnaires and surveys','Job shadowing'],a:2,x:'Surveys collect information quickly from large, geographically dispersed groups.'},
 {q:'Experts disagree strongly about a forecast and one senior expert tends to dominate meetings. Which technique BEST reduces this influence?',o:['Brainstorming','Delphi technique','Autocratic decision making','Majority voting'],a:1,x:'Delphi uses anonymous rounds, preventing domination by strong personalities.'},
 {q:'In a group decision, option A gets 40% of votes, B gets 35% and C gets 25%. The group selects A. Which decision method was used?',o:['Unanimity','Majority','Plurality','Autocratic'],a:2,x:'Plurality chooses the largest block even without a majority (over 50%).'},
 {q:'In an agile project, who is responsible for ordering the product backlog?',o:['The scrum master','The development team','The product owner','The project sponsor'],a:2,x:'The product owner is accountable for maximizing value, including ordering the product backlog.'},

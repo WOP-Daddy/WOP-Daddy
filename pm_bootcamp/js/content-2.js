@@ -44,7 +44,7 @@ sections:[
 <li><b>Total float</b> = LS − ES (or LF − EF): how long an activity can slip without delaying the project end.</li>
 <li><b>Free float</b> = ES of the earliest successor − EF of the activity: how long it can slip without delaying any successor.</li>
 </ul>
-<div class="ex"><p>A (3 days) → B (4) and C (2). B → D (5). C → E (3). D and E → F (2).</p>
+<div class="ex"><p>A saw-line upgrade during a planned shutdown, where every day of downtime costs production. A, teardown and lockout (3 days) → B, new edger foundations (4) and C, rewire the control panel (2). B → D, set and align the new edger (5). C → E, program the PLC and optimizer (3). D and E → F, commission and test cut (2).</p>
 <p>Path A-B-D-F = 3+4+5+2 = <b>14 days</b> (critical). Path A-C-E-F = 3+2+3+2 = 10 days.</p>
 <p>Forward pass: A 0–3, B 3–7, C 3–5, D 7–12, E 5–8, F starts at max(12, 8) = 12, ends 14. Backward pass from 14: F 12–14, D 7–12, E LS = 12−3 = 9, C LF = 9, LS = 7. Total float of C and E = 4 days. Load this network into the lab below and try changing durations.</p></div>
 <p>This course counts days from 0 (ES of the first activity = 0). Some textbooks start at day 1 and subtract one from each finish; the float and the critical path come out the same. <b>Negative float</b> means the schedule cannot meet an imposed date without action. A <b>near-critical path</b> has very little float and deserves monitoring too.</p>`},
@@ -100,7 +100,7 @@ terms:[
 ['Timebox','A fixed period of time to complete work, such as a two-week sprint.']
 ],
 quiz:[
-{q:'Activities: A(3) start; B(4) and C(2) follow A; D(5) follows B; E(3) follows C; F(2) follows D and E. What is the project duration?',o:['10 days','12 days','14 days','19 days'],a:2,x:'Path A-B-D-F = 14 days is the longest path; A-C-E-F = 10 days.'},
+{q:'A saw-line shutdown has these activities: A(3) start; B(4) and C(2) follow A; D(5) follows B; E(3) follows C; F(2) follows D and E. What is the project duration?',o:['10 days','12 days','14 days','19 days'],a:2,x:'Path A-B-D-F = 14 days is the longest path; A-C-E-F = 10 days.'},
 {q:'Using the same network (A3, B4, C2, D5, E3, F2), what is the total float of activity E?',o:['0 days','2 days','4 days','6 days'],a:2,x:'E: ES 5, EF 8. Backward pass: F LS 12, so E LF 12, LS 9. Float = 9 − 5 = 4.'},
 {q:'An activity has optimistic 4 days, most likely 7 days and pessimistic 16 days. What is the PERT estimate?',o:['7 days','8 days','9 days','9.5 days'],a:1,x:'(4 + 4×7 + 16) / 6 = 48 / 6 = 8 days. Standard deviation = (16 − 4) / 6 = 2.'},
 {q:'The sponsor needs the project finished two weeks earlier. Budget is available but the sponsor will not accept additional risk. What should you do?',o:['Fast track critical activities','Crash critical activities','Crash non-critical activities','Apply resource leveling'],a:1,x:'Crashing adds cost but not the rework risk of fast tracking. Only critical activities shorten the project.'},
@@ -160,7 +160,7 @@ sections:[
 <tr><td>Schedule performance index (SPI)</td><td>EV ÷ PV</td><td>Below 1 = behind schedule</td></tr>
 </tbody></table></div>
 <p>Memory hook: <b>EV comes first</b> in every formula. Negative or below one is bad; positive or above one is good.</p>
-<div class="ex"><p>BAC = $100,000 over 10 months. At month 5, 50% of the work was planned, 40% is done and $50,000 has been spent.</p>
+<div class="ex"><p>A kiln control retrofit has BAC = $100,000 over 10 months. At month 5, 50% of the work was planned, 40% is done and $50,000 has been spent.</p>
 <p>PV = $50,000; EV = 40% × 100,000 = $40,000; AC = $50,000.<br>CV = 40 − 50 = −$10,000 (over budget). SV = 40 − 50 = −$10,000 (behind).<br>CPI = 40/50 = 0.80: each dollar spent earns 80 cents of work. SPI = 0.80: progressing at 80% of plan.</p></div>`},
 {h:'Forecasting', body:`
 <p><b>Estimate at completion (EAC)</b> depends on what you believe about future performance:</p>
@@ -229,7 +229,7 @@ objectives:[
 ],
 sections:[
 {h:'Quality ideas you must know', body:`
-<p><b>Quality</b> is the degree to which a set of inherent characteristics fulfils requirements. <b>Grade</b> is a category assigned to products with the same functional use but different technical characteristics. Low grade is not a problem (a basic phone with few features); low quality always is (a phone that drops calls).</p>
+<p><b>Quality</b> is the degree to which a set of inherent characteristics fulfils requirements. <b>Grade</b> is a category assigned to products with the same functional use but different technical characteristics. Lumber makes this concrete: a #2 stud is a lower grade than Select Structural, and that is fine if #2 is what the customer ordered. A pack sold as #2 that fails the grading rules, or arrives too wet, is a quality problem. Low grade can be fine; low quality never is.</p>
 <p><b>Precision</b> means repeated measurements are close to each other; <b>accuracy</b> means the measured value is close to the true value. You can be precise but inaccurate (tight grouping, wrong spot).</p>
 <p>Foundational thinkers whose ideas appear on the exam:</p>
 <ul>
@@ -279,14 +279,14 @@ labs:[{type:'control', title:'Is the process in control?'},
 {type:'sorter', title:'Classify the cost of quality', intro:'Where does each cost belong?',
 buckets:['Prevention','Appraisal','Internal failure','External failure'],
 items:[
-['Training welders on the new procedure',0,'Spent to prevent defects.'],
-['Inspecting a batch of circuit boards',1,'Measuring conformance.'],
-['Reworking a report that failed internal review',2,'Failure caught before the customer saw it.'],
-['Warranty repairs after launch',3,'Failure found by the customer.'],
-['Writing clear work instructions',0,'Prevention through process documentation.'],
-['Scrapping parts that failed testing in the factory',2,'Internal failure.'],
-['Lost customer after a public product recall',3,'External failure: lost business and reputation.'],
-['Running user acceptance tests',1,'Appraisal activity.']
+['Training sawyers on the new cutting procedure',0,'Spent to prevent defects.'],
+['Checking moisture content on a sample of kiln-dried packs',1,'Measuring conformance.'],
+['Re-running boards through the planer after they came off out of tolerance',2,'Failure caught before the customer saw it.'],
+['Credits paid to a customer for off-grade lumber',3,'Failure found by the customer.'],
+['Writing clear saw-change work instructions',0,'Prevention through process documentation.'],
+['Chipping boards that failed grade before shipping',2,'Internal failure.'],
+['Losing a distributor after repeated moisture complaints',3,'External failure: lost business and reputation.'],
+['Running a third-party grade-stamp audit',1,'Appraisal activity.']
 ]}],
 reflect:[
 'Describe a quality failure you have seen. Was it caught internally or by the customer? What prevention activity would have stopped it, and roughly what would it have cost?',
@@ -312,11 +312,11 @@ terms:[
 ],
 quiz:[
 {q:'A control chart shows seven consecutive measurements above the mean, all within control limits. What should the PM conclude?',o:['The process is in control','The process is out of control and should be investigated','The specification limits are wrong','More samples are required before any action'],a:1,x:'The rule of seven: seven consecutive points on one side of the mean is non-random and signals an assignable cause.'},
-{q:'A basic economy car with few features is very reliable. How would you describe it?',o:['Low quality, low grade','High quality, low grade','High quality, high grade','Low quality, high grade'],a:1,x:'Grade is about features; quality is about meeting requirements. Reliable but basic = high quality, low grade.'},
+{q:'A mill ships #3 common boards that consistently meet every grading rule and moisture specification for that grade. How would you describe them?',o:['Low quality, low grade','High quality, low grade','High quality, high grade','Low quality, high grade'],a:1,x:'Grade is the category; quality is meeting the requirements for it. Boards that reliably meet #3 rules are high quality, low grade.'},
 {q:'Which is a cost of conformance?',o:['Rework','Warranty claims','Training','Scrap'],a:2,x:'Training is prevention, a cost of conformance. The others are failure costs.'},
-{q:'The team wants to focus improvement efforts on the defect categories that cause the most problems. Which tool is BEST?',o:['Scatter diagram','Pareto chart','Flowchart','Control chart'],a:1,x:'A Pareto chart ranks causes by frequency so the vital few can be addressed.'},
+{q:'A planer mill wants to focus improvement efforts on the defect types (wane, skip, snipe, split) that cause the most downgrades. Which tool is BEST?',o:['Scatter diagram','Pareto chart','Flowchart','Control chart'],a:1,x:'A Pareto chart ranks causes by frequency so the vital few can be addressed.'},
 {q:'An independent review finds that the team is not following the organization\'s code review procedure. Which process is this part of?',o:['Control Quality','Manage Quality','Validate Scope','Plan Quality Management'],a:1,x:'Quality audits examine whether processes are followed: Manage Quality.'},
-{q:'The team needs to know whether the number of hours of training correlates with defect rates. Which tool should they use?',o:['Histogram','Scatter diagram','Fishbone diagram','Checksheet'],a:1,x:'Scatter diagrams show the relationship between two variables.'},
+{q:'The team needs to know whether log diameter correlates with lumber recovery. Which tool should they use?',o:['Histogram','Scatter diagram','Fishbone diagram','Checksheet'],a:1,x:'Scatter diagrams show the relationship between two variables.'},
 {q:'What is the main difference between control limits and specification limits?',o:['They are the same thing','Control limits come from the process; specification limits come from customer requirements','Specification limits are always wider','Control limits are set by the customer'],a:1,x:'Control limits reflect natural process variation (often ±3σ); specification limits reflect what the customer requires.'},
 {q:'Repeated measurements of a part are tightly clustered but consistently 2 mm off the true value. The measurements are:',o:['Accurate but not precise','Precise but not accurate','Both precise and accurate','Neither precise nor accurate'],a:1,x:'Tight clustering is precision; being off target is inaccuracy.'},
 {q:'Which statement reflects PMI\'s view of quality?',o:['Quality is inspected in at the end','Prevention is preferred over inspection','The quality department alone is responsible for quality','Higher grade always means higher quality'],a:1,x:'Prevention over inspection: it is cheaper to avoid defects than to find and fix them.'}
@@ -518,15 +518,15 @@ sections:[
 </ul>`}
 ],
 labs:[{type:'channels', title:'Communication channels'},
-{type:'sorter', title:'Where on the power/interest grid?', intro:'Place each stakeholder for a new hospital patient-portal project and choose the matching strategy.',
+{type:'sorter', title:'Where on the power/interest grid?', intro:'Place each stakeholder for a new continuous kiln at an operating sawmill and choose the matching strategy.',
 buckets:['Manage closely','Keep satisfied','Keep informed','Monitor'],
 items:[
-['Chief medical officer who sponsors the project and attends every steering meeting',0,'High power, high interest.'],
+['Mill general manager who sponsors the project and attends every steering meeting',0,'High power, high interest.'],
 ['Chief financial officer who approves capital but rarely asks about the project',1,'High power, low interest.'],
-['Patient advocacy group eager to see features but with no formal authority',2,'Low power, high interest.'],
-['Landscaping contractor for the hospital grounds',3,'Low power, low interest.'],
-['State health regulator who could halt go-live but only reviews at certification',1,'High power, currently low interest.'],
-['Nurses who will use the portal daily and have raised many questions',2,'High interest; their power is lower but their engagement is vital (and could rise).']
+['Neighbouring residents\' group worried about kiln emissions and truck traffic, with no formal authority',2,'Low power, high interest.'],
+['Janitorial contractor for the mill office',3,'Low power, low interest.'],
+['State air-quality regulator who could halt start-up but only reviews at permit inspection',1,'High power, currently low interest.'],
+['Kiln operators who will run it daily and have raised many questions',2,'High interest; their power is lower but their engagement is vital (and could rise).']
 ]}],
 reflect:[
 'List five stakeholders for a project you know and place them on the power/interest grid. Which one did the project under-engage, and what did it cost?',

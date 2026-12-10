@@ -99,9 +99,9 @@ terms:[
 quiz:[
 {q:'A risk identified in the risk register has just occurred. What should the PM do?',o:['Create a workaround','Implement the planned risk response','Add it to the issue log and wait for the sponsor','Perform qualitative analysis'],a:1,x:'For identified risks, the planned response is executed by the risk owner. Workarounds are for unplanned events.'},
 {q:'There is a 40% chance a supplier will deliver late, costing $50,000, and a 25% chance of a $20,000 early-completion bonus. What is the net EMV?',o:['−$15,000','−$20,000','+$5,000','−$25,000'],a:0,x:'Threat: 0.4 × −50,000 = −20,000. Opportunity: 0.25 × 20,000 = +5,000. Net = −15,000.'},
-{q:'The team buys a fixed-price maintenance contract to cover the risk of server failure. Which strategy is this?',o:['Avoid','Transfer','Mitigate','Accept'],a:1,x:'Shifting the financial impact to a third party is transfer.'},
+{q:'The team buys a fixed-price service contract from the vendor to cover the risk of a boiler breakdown during the first year. Which strategy is this?',o:['Avoid','Transfer','Mitigate','Accept'],a:1,x:'Shifting the financial impact to a third party is transfer.'},
 {q:'After implementing a mitigation, some exposure still remains. This is called:',o:['Secondary risk','Residual risk','Workaround','Trigger'],a:1,x:'Residual risk remains after responses are implemented. A secondary risk is newly caused by a response.'},
-{q:'Moving a construction crew offsite to avoid flood risk creates a new risk of transport delays. The transport risk is a:',o:['Residual risk','Secondary risk','Trigger','Issue'],a:1,x:'A secondary risk arises directly from implementing a response.'},
+{q:'Prefabricating kiln wall panels offsite to avoid winter-weather risk creates a new risk of transport delays to the mill site. The transport risk is a:',o:['Residual risk','Secondary risk','Trigger','Issue'],a:1,x:'A secondary risk arises directly from implementing a response.'},
 {q:'Which tool shows which risks have the greatest potential influence on the project outcome?',o:['Tornado diagram','RACI chart','Pareto chart','Burndown chart'],a:0,x:'Sensitivity analysis displayed as a tornado diagram ranks variables by influence.'},
 {q:'Option 1 costs $60,000 with a 70% chance of $150,000 revenue and 30% chance of $50,000. Option 2 costs $20,000 with a 70% chance of $90,000 and 30% chance of $40,000. Which has the higher net EMV?',o:['Option 1 ($60,000)','Option 2 ($55,000)','Option 1 ($75,000)','Both are equal'],a:0,x:'Option 1: 105k + 15k − 60k = 60k. Option 2: 63k + 12k − 20k = 55k. Option 1 is higher.'},
 {q:'A risk affects the whole program, not just your project, and is beyond your authority. What should you do?',o:['Accept it','Escalate it to the program manager','Transfer it to a vendor','Ignore it since it is not your project\'s'],a:1,x:'Escalate risks outside the project\'s scope or the PM\'s authority to the appropriate owner, and note that it was escalated.'},
@@ -124,7 +124,7 @@ objectives:[
 sections:[
 {h:'Plan procurement and make-or-buy', body:`
 <p>The <b>procurement management plan</b> describes how goods and services will be acquired from outside the organization. <b>Make-or-buy analysis</b> compares the full cost of producing in-house (including indirect costs and opportunity cost) with buying, considering capability, capacity, control, risk and confidentiality.</p>
-<div class="ex"><p>Buy a machine for $24,000 plus $400/day running cost, or rent for $1,000/day. Break-even: 24,000 ÷ (1,000 − 400) = 40 days. If you need it for more than 40 days, buy.</p></div>
+<div class="ex"><p>Buy a used telehandler for $24,000 plus $400/day running cost, or rent one for $1,000/day. Break-even: 24,000 ÷ (1,000 − 400) = 40 days. If you need it for more than 40 days, buy.</p></div>
 <p>Procurement documents:</p>
 <ul>
 <li><b>Request for information (RFI)</b>: learn what the market offers.</li>
@@ -166,11 +166,11 @@ labs:[{type:'pta', title:'Incentive contract calculator'},
 {type:'sorter', title:'Pick the contract type', intro:'Which contract type fits each situation best?',
 buckets:['Firm fixed price','Cost plus fixed fee','Time and material','FP with economic price adjustment','Cost plus award fee'],
 items:[
-['Building a garage to detailed, approved drawings',0,'Well-defined scope: seller can price it.'],
-['Exploratory research into a new battery chemistry',1,'Scope is highly uncertain; buyer accepts cost risk.'],
-['Adding two contract testers for three months starting next week',2,'Staff augmentation with a quick start.'],
-['A five-year steel supply contract in a volatile commodity market',3,'Protects both parties from price swings.'],
-['A creative services contract where quality will be judged by a panel',4,'Award based on subjective performance criteria.']
+['Pouring a kiln pad to detailed, approved drawings',0,'Well-defined scope: seller can price it.'],
+['Trialing an unproven AI log-scanning technology',1,'Scope is highly uncertain; buyer accepts cost risk.'],
+['Adding two contract millwrights for three months starting next week',2,'Staff augmentation with a quick start.'],
+['A five-year saw-blade steel supply contract in a volatile commodity market',3,'Protects both parties from price swings.'],
+['A start-up support contract where the vendor\'s fee depends on the owner\'s rating of their help reaching nameplate',4,'Award based on subjective performance criteria.']
 ]}],
 reflect:[
 'Describe a vendor relationship you have seen go well or badly. Which contract type was used, and did it put the risk in the right place?',
@@ -197,12 +197,12 @@ quiz:[
 {q:'Which contract type places the MOST cost risk on the seller?',o:['Cost plus fixed fee','Time and material','Firm fixed price','Cost plus award fee'],a:2,x:'In a firm fixed-price contract, the seller absorbs any cost overrun.'},
 {q:'An FPIF contract has target cost $100,000, target fee $10,000, ceiling price $120,000 and a share ratio of 70/30 (buyer/seller). What is the PTA?',o:['$110,000','$114,286','$117,143','$120,000'],a:1,x:'PTA = (120,000 − 110,000) ÷ 0.7 + 100,000 = $114,286.'},
 {q:'Using an FPIF with target cost $100,000, target fee $10,000, share ratio 80/20 and actual cost $90,000, what is the seller\'s fee?',o:['$8,000','$10,000','$12,000','$18,000'],a:2,x:'Savings $10,000 × seller share 20% = $2,000. Fee = 10,000 + 2,000 = $12,000. Price = $102,000.'},
-{q:'You need several contract developers to start next week, and the scope is not yet defined. Which contract type is BEST?',o:['Firm fixed price','Time and material','Cost plus incentive fee','FP-EPA'],a:1,x:'T&M suits staff augmentation and quick starts with undefined scope; add a not-to-exceed cap.'},
+{q:'You need several contract electricians to start next week, and the scope is not yet defined. Which contract type is BEST?',o:['Firm fixed price','Time and material','Cost plus incentive fee','FP-EPA'],a:1,x:'T&M suits staff augmentation and quick starts with undefined scope; add a not-to-exceed cap.'},
 {q:'During a bidder conference, one seller asks a question privately after the session. What should the buyer do?',o:['Answer privately to save time','Share the question and answer with all prospective sellers','Refuse to answer','Disqualify the seller'],a:1,x:'Bidder conferences ensure all sellers have equal information; answers must be shared with everyone.'},
 {q:'A seller claims additional payment for work they believe was a change; the buyer disagrees. What is the preferred way to resolve this?',o:['Immediate litigation','Negotiation, then alternative dispute resolution if needed','Terminate the contract','Withhold all payments'],a:1,x:'Claims are resolved by negotiation first, then ADR (mediation, arbitration), with litigation as last resort.'},
-{q:'Your team lead asks a vendor\'s developer to "just add" an extra report not in the contract. What is the issue?',o:['None, since the vendor works for the project','Changes to a contract must go through the contract change control process and the authorized person','The team lead should pay the vendor directly','The PM should update the SOW without telling the vendor'],a:1,x:'Contracts are legally binding; changes must be formal, documented and approved by those with authority.'},
-{q:'Renting a machine costs $500/day. Buying costs $12,000 plus $100/day to run. For how many days of use is buying cheaper?',o:['More than 24 days','More than 30 days','More than 40 days','Buying is never cheaper'],a:1,x:'Break-even = 12,000 ÷ (500 − 100) = 30 days. Beyond 30 days, buy.'},
-{q:'Which document is MOST appropriate to request detailed solutions from sellers for a complex system integration?',o:['RFI','RFQ','RFP','Purchase order'],a:2,x:'Requests for proposal invite sellers to propose approaches to complex needs.'}
+{q:'Your site superintendent asks the sawmill-line vendor\'s installer to "just add" an extra roll case not in the contract. What is the issue?',o:['None, since the vendor works for the project','Changes to a contract must go through the contract change control process and the authorized person','The team lead should pay the vendor directly','The PM should update the SOW without telling the vendor'],a:1,x:'Contracts are legally binding; changes must be formal, documented and approved by those with authority.'},
+{q:'Renting a forklift costs $500/day. Buying one costs $12,000 plus $100/day to run. For how many days of use is buying cheaper?',o:['More than 24 days','More than 30 days','More than 40 days','Buying is never cheaper'],a:1,x:'Break-even = 12,000 ÷ (500 − 100) = 30 days. Beyond 30 days, buy.'},
+{q:'Which document is MOST appropriate to request detailed solutions from sellers for a complete sawmill line, where vendors will propose different layouts?',o:['RFI','RFQ','RFP','Purchase order'],a:2,x:'Requests for proposal invite sellers to propose approaches to complex needs.'}
 ]
 });
 
@@ -421,7 +421,7 @@ terms:[
 quiz:[
 {q:'You are evaluating vendor bids and learn that one bidder is owned by your close friend. What should you do?',o:['Evaluate fairly and say nothing','Disclose the conflict of interest and remove yourself from the decision','Disqualify the friend\'s company','Ask the friend to lower their price'],a:1,x:'Fairness requires disclosing conflicts of interest and refraining from the decision.',d:'business'},
 {q:'Mid-project, a new data-privacy regulation is announced that affects your product. What should the PM do FIRST?',o:['Ignore it until it is enforced','Assess its impact on the project and inform stakeholders','Stop the project immediately','Ask the team to work overtime to finish before it applies'],a:1,x:'Survey and assess changes in the external environment, then recommend options through the proper process.',d:'business'},
-{q:'The project delivered a new CRM on time, but six months later sales productivity has not improved. Who typically owns measuring this benefit after closure?',o:['The project team','The business or operations owner named in the benefits management plan','The PMO only','No one; the project is closed'],a:1,x:'Benefits are often realized after closure and are owned by the business, as defined in the benefits management plan.',d:'business'},
+{q:'The project delivered a new production-tracking system on time, but six months later mill uptime has not improved. Who typically owns measuring this benefit after closure?',o:['The project team','The business or operations owner named in the benefits management plan','The PMO only','No one; the project is closed'],a:1,x:'Benefits are often realized after closure and are owned by the business, as defined in the benefits management plan.',d:'business'},
 {q:'A client in another country offers you an expensive gift after a milestone. Local custom considers gifts normal, but your company policy prohibits them. What should you do?',o:['Accept to respect the culture','Politely decline, explaining your company\'s policy','Accept and give it to the team','Accept and report it later'],a:1,x:'Respect the culture, but follow law and policy. Decline graciously.',d:'business'},
 {q:'Users resist a new workflow even though training is complete. According to change models, what is MOST likely needed?',o:['More detailed documentation','Addressing desire and reinforcement, not just knowledge','Mandating use with penalties','Ending the project'],a:1,x:'ADKAR shows knowledge alone is insufficient; people also need awareness of why, desire to change and reinforcement.',d:'business'},
 {q:'You discover a deliverable does not meet a safety regulation, and the sponsor wants to ship it anyway to meet a launch date. What should you do?',o:['Ship it as the sponsor directs','Refuse to ship the noncompliant deliverable, document the issue and escalate through governance','Ship it and fix it later','Quietly fix the issue without telling anyone'],a:1,x:'Responsibility includes upholding laws and regulations. Compliance issues are escalated through governance, never hidden.',d:'business'},
@@ -480,21 +480,21 @@ sections:[
 labs:[{type:'sorter', title:'Classify the requirement', intro:'What type is each requirement?',
 buckets:['Business','Stakeholder','Functional','Nonfunctional','Transition'],
 items:[
-['Increase online sales revenue by 15% within a year',0,'High-level organizational goal.'],
-['Warehouse supervisors need to see all late orders on one screen',1,'Need of a stakeholder group.'],
-['The system shall send an email confirmation after each order',2,'Behaviour of the solution.'],
-['Pages shall load in under two seconds for 95% of requests',3,'Quality attribute.'],
-['Migrate five years of order history from the old system',4,'Needed only to move to the future state.'],
-['The portal shall meet WCAG 2.2 AA accessibility guidelines',3,'A quality constraint on the solution.'],
-['Train 200 store staff before go-live',4,'Temporary transition need.']
+['Increase lumber recovery by 3% within a year',0,'High-level organizational goal.'],
+['Shift supervisors need to see downtime by machine on one screen',1,'Need of a stakeholder group.'],
+['The system shall record the grade of every board at the trimmer',2,'Behaviour of the solution.'],
+['The scanner shall process 120 boards per minute',3,'Quality attribute.'],
+['Migrate five years of production data from the old tally system',4,'Needed only to move to the future state.'],
+['Screens shall be readable at 3 m in mill lighting and usable with gloves',3,'A quality constraint on the solution.'],
+['Train 60 operators before first board',4,'Temporary transition need.']
 ]},
 {type:'sorter', title:'Which model fits?', intro:'Pick the best model for each need.',
 buckets:['Context diagram','Process flow (swimlane)','Decision table','Wireframe','Entity relationship diagram'],
 items:[
-['Show which external systems and users exchange data with the solution',0,'Scope model.'],
+['Show which external systems (scanners, ERP, shipping) exchange data with the production system',0,'Scope model.'],
 ['Show the handoffs between sales, credit and shipping for an order',1,'Process model with roles.'],
 ['Capture complex discount rules based on customer tier and order size',2,'Rule model.'],
-['Agree on the layout of the new checkout screen',3,'Interface model.'],
+['Agree on the layout of the sawyer\'s optimizer screen',3,'Interface model.'],
 ['Describe how customers, orders and products relate in the database',4,'Data model.']
 ]}],
 reflect:[
@@ -530,7 +530,7 @@ quiz:[
 
 /* Mixed exam bank: extra situational questions used only in mock exams. */
 window.EXAM_BANK = [
-{q:'Your hybrid project has a predictive hardware stream and an agile software stream. The hardware team reports a three-week delay in a prototype that the software team needs for integration testing. What should you do FIRST?',o:['Tell the software team to stop work','Assess the impact on the integrated schedule and work with both teams on options','Crash the hardware schedule','Escalate to the sponsor'],a:1,x:'Assess the impact across streams and collaborate on options (re-sequencing backlog, simulators, compression) before escalating.',d:'process'},
+{q:'Your hybrid mill project has a predictive construction stream and an agile production-software stream. The kiln contractor reports a three-week delay in the kiln the software team needs for integration testing. What should you do FIRST?',o:['Tell the software team to stop work','Assess the impact on the integrated schedule and work with both teams on options','Crash the kiln installation','Escalate to the sponsor'],a:1,x:'Assess the impact across streams and collaborate on options (re-sequencing the backlog, testing against a simulator, compression) before escalating.',d:'process'},
 {q:'A newly formed virtual team spans five time zones. Members complain they never know where decisions are recorded. What should the PM do?',o:['Require all communication by email','Facilitate a team charter that defines communication tools, core hours and where decisions are recorded','Move everyone to one time zone','Hold daily two-hour meetings'],a:1,x:'A team charter (working agreement) sets norms for virtual collaboration, including tools and a single source of truth.',d:'people'},
 {q:'The sponsor asks you to remove a mandatory test phase to meet a date. Skipping it would breach industry regulations. What should you do?',o:['Remove it as instructed','Explain the compliance consequences and propose compliant alternatives such as compression or descoping','Remove it but document the sponsor\'s instruction','Resign from the project'],a:1,x:'Compliance cannot be traded away. Explain the consequences and offer compliant options.',d:'business'},
 {q:'During sprint review, stakeholders say the increment works but does not solve their real problem. What should the team do?',o:['Defend the increment because it met the acceptance criteria','Use the feedback to adapt the product backlog with the product owner','Restart the project','Escalate to the sponsor'],a:1,x:'The review exists to inspect the increment and adapt the backlog based on feedback.',d:'process'},
