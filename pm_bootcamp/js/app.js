@@ -84,9 +84,10 @@ function route(){
   clearInterval(timerI);R=null;hideSel();
   const h=(location.hash||'#home').slice(1);
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(h.startsWith('m-')?'modules':h)));
-  if(h.startsWith('m-')&&byId[h.slice(2)]) return renderModule(byId[h.slice(2)]);
-  ({modules:renderModules,cards:renderCards,exam:renderExam,formulas:renderFormulas,notebook:renderNotebook}[h]||renderHome)();
-  window.scrollTo(0,0);
+  if(h.startsWith('m-')&&byId[h.slice(2)]) renderModule(byId[h.slice(2)]);
+  else ({modules:renderModules,cards:renderCards,exam:renderExam,formulas:renderFormulas,notebook:renderNotebook}[h]||renderHome)();
+  // Every new page starts at the top, including module-to-module moves from the pager.
+  window.scrollTo({top:0,left:0,behavior:'instant'});
 }
 window.addEventListener('hashchange',route);
 
