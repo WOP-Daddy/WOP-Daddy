@@ -81,7 +81,7 @@ const domStats=()=>{const o={people:[0,0],process:[0,0],business:[0,0]};Object.e
 let R=null,timerI=null,pendingDiag=false;
 const view=$('#view');
 function route(){
-  clearInterval(timerI);R=null;hideSel();
+  clearInterval(timerI);R=null;hideSel();hideTip();
   const h=(location.hash||'#home').slice(1);
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(h.startsWith('m-')?'modules':h)));
   if(h.startsWith('m-')&&byId[h.slice(2)]) renderModule(byId[h.slice(2)]);
@@ -189,7 +189,79 @@ function renderModule(m){
     if(!fn){el.textContent='This lab could not load.';return}
     try{fn(el,l,()=>{S.labs[m.id]=S.labs[m.id]||{};if(!S.labs[m.id][j]){S.labs[m.id][j]=1;save();const h=el.parentElement.querySelector('.lab-h span');if(h)h.textContent='Completed ✓';refreshOutline(m)}})}catch(e){el.textContent='This lab hit an error: '+e.message}});
   quizIntro(m);
+  linkTerms(m);
 }
+
+/* ---------- hover definitions for key terms in lesson text ---------- */
+/* Everyday words that are also glossary terms are only marked in the module that defines them. */
+const GENERIC=new Set('project program portfolio operations lead lag output outcome benefit quality grade risk issue trigger avoid transfer mitigate exploit enhance noise claim compromise compliance artifact principle stakeholder increment developers spike verification sponsor milestone velocity sprint stewardship tailoring'.split(' '));
+let GL=null;
+function glossIndex(){
+  if(GL)return GL;
+  const forms=new Map();// lower-case form -> {key,acr,home,defs:{mod:def}}
+  const add=(form,key,acr,home,mod,d)=>{const k=acr?form:form.toLowerCase();let e=forms.get(k);
+    if(!e){e={form,key,acr,home,generic:!acr&&GENERIC.has(form.toLowerCase()),defs:{}};forms.set(k,e)}
+    if(!e.defs[mod])e.defs[mod]={t:key,d,mod}};
+  M.forEach(m=>m.terms.forEach(([t,d])=>{
+    const isAcr=x=>/^[A-Z][A-Za-z]*$/.test(x)&&x.replace(/[^A-Z]/g,'').length>=2;
+    const par=t.match(/^(.*?)\s*\(([^)]+)\)$/);let names=[t];
+    if(par){names=[par[1]];if(isAcr(par[2])){names.push(par[2]);if(/[A-Z]s$/.test(par[2]))names.push(par[2].slice(0,-1))}}
+    if(/ \/ /.test(t))names=[t];
+    const ex={'Tuckman ladder':['Tuckman'],'Herzberg two-factor theory':['Herzberg'],'Code of Ethics values':['Code of Ethics'],'Agile Manifesto':['Manifesto for Agile Software Development']}[t]||[];
+    [...names,...ex].forEach(n=>add(n,t,isAcr(n),m.id,m.id,d));
+  }));
+  const list=[...forms.values()].sort((a,b)=>b.form.length-a.form.length);
+  const re=f=>f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'[\\s\\u00a0]+');
+  const ci=list.filter(e=>!e.acr),cs=list.filter(e=>e.acr);
+  GL={forms,
+    ci:new RegExp(`(?<![\\w-])(?:${ci.map(e=>re(e.form)).join('|')})(?:s|es)?(?![\\w-])`,'gi'),
+    cs:new RegExp(`(?<![\\w-])(?:${cs.map(e=>re(e.form)).join('|')})s?(?![\\w-])`,'g')};
+  return GL;
+}
+function glossLookup(txt){const g=glossIndex(),t=txt.replace(/\s+/g,' ');
+  return g.forms.get(t)||g.forms.get(t.toLowerCase())||g.forms.get(t.replace(/(es|s)$/,''))||g.forms.get(t.toLowerCase().replace(/es$/,''))||g.forms.get(t.toLowerCase().replace(/s$/,''))}
+function linkTerms(m){
+  const g=glossIndex(),roots=[...document.querySelectorAll('.takeaways, #lessons .lesson')],seenGeneric=new Set();
+  roots.forEach(root=>{
+    const used=new Set(),nodes=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,button,label,h3,h4,textarea,input,select,code,.gl,.small,svg')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(n=>{
+      const text=n.nodeValue,hits=[];
+      for(const r of [g.cs,g.ci]){r.lastIndex=0;let x;while((x=r.exec(text))){const e=glossLookup(x[0]);
+        if(!e||(e.generic&&e.home!==m.id))continue;
+        if(hits.some(h=>x.index<h.i+h.s.length&&h.i<x.index+x[0].length))continue;
+        hits.push({i:x.index,s:x[0],e})}}
+      hits.sort((a,b)=>a.i-b.i);
+      const keep=hits.filter(h=>{const k=h.e.key;if(used.has(k)||(h.e.generic&&seenGeneric.has(k)))return false;used.add(k);if(h.e.generic)seenGeneric.add(k);return true});
+      if(!keep.length)return;
+      const f=document.createDocumentFragment();let at=0;
+      keep.forEach(h=>{f.append(text.slice(at,h.i));const sp=document.createElement('span');sp.className='gl';sp.tabIndex=0;
+        sp.dataset.gl=h.e.acr?h.e.form:h.e.form.toLowerCase();sp.textContent=h.s;f.append(sp);at=h.i+h.s.length});
+      f.append(text.slice(at));n.replaceWith(f);
+    });
+  });
+}
+let tipEl=null,tipFor=null;
+function showTip(sp){
+  const e=glossIndex().forms.get(sp.dataset.gl);if(!e)return;
+  const def=e.defs[S.last]||Object.values(e.defs)[0],mod=byId[def.mod];
+  if(!tipEl){tipEl=document.createElement('div');tipEl.id='gltip';tipEl.setAttribute('role','tooltip');document.body.append(tipEl)}
+  tipEl.innerHTML=`<b>${esc(def.t)}</b><span>${esc(def.d)}</span><em>Key term · Module ${mod.num}: ${esc(mod.title)}</em>`;
+  tipFor=sp;sp.setAttribute('aria-describedby','gltip');tipEl.classList.add('on');
+  const r=sp.getBoundingClientRect(),tw=Math.min(340,innerWidth-16);tipEl.style.width=tw+'px';
+  const left=Math.max(8,Math.min(innerWidth-tw-8,r.left+r.width/2-tw/2));
+  const hdr=$('.strip')?.getBoundingClientRect().bottom||0,th=tipEl.offsetHeight,above=r.top-th-10>hdr+4;
+  tipEl.style.left=left+scrollX+'px';tipEl.style.top=(above?r.top-th-8:r.bottom+8)+scrollY+'px';
+}
+function hideTip(){if(tipEl)tipEl.classList.remove('on');if(tipFor){tipFor.removeAttribute('aria-describedby');tipFor=null}}
+let touchUI=false;
+document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')touchUI=false},{passive:true});
+document.addEventListener('mouseover',e=>{if(touchUI)return;const sp=e.target.closest?.('.gl');if(sp&&sp!==tipFor)showTip(sp);else if(!sp&&tipFor&&!e.target.closest?.('#gltip'))hideTip()});
+document.addEventListener('focusin',e=>{const sp=e.target.closest?.('.gl');if(sp){if(sp!==tipFor&&!touchUI)showTip(sp)}else hideTip()});
+document.addEventListener('pointerdown',e=>{touchUI=e.pointerType!=='mouse';const sp=e.target.closest?.('.gl');if(sp&&touchUI){if(sp===tipFor)hideTip();else showTip(sp)}else if(!sp&&!e.target.closest?.('#gltip'))hideTip()});
+addEventListener('scroll',()=>{if(tipFor&&!tipFor.matches(':hover,:focus'))hideTip()},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+
 function refreshOutline(m){const o=$('.outline');if(!o)return;const sec=S.sec[m.id]||{},lab=S.labs[m.id]||{},q=S.quiz[m.id];
   o.querySelectorAll('[data-go]').forEach(a=>{const g=a.dataset.go;let ok=false;if(g.startsWith('s-'))ok=sec[g.slice(2)];else if(g.startsWith('lab-'))ok=lab[g.slice(4)];else if(g==='quiz')ok=q&&q.best>=70;
     const s=a.querySelector('.ok');if(ok&&!s)a.insertAdjacentHTML('beforeend','<span class="ok">✓</span>');if(!ok&&s)s.remove()});

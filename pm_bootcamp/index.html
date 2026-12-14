@@ -117,6 +117,10 @@ code{overflow-wrap:anywhere}
 .takeaways h3{margin:0 0 8px;color:var(--cob-ink)}
 .takeaways ul{margin:0;padding-left:20px}
 .takeaways li{margin-bottom:6px}
+.gl{text-decoration:underline dotted color-mix(in srgb,var(--cobalt) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;border-radius:3px}
+.gl:hover,.gl:focus-visible{background:color-mix(in srgb,var(--cobalt) 12%,transparent);outline:none}
+#gltip{position:absolute;z-index:60;display:none;flex-direction:column;gap:4px;padding:12px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--cobalt);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:14px;line-height:1.5;pointer-events:none}
+#gltip.on{display:flex}#gltip b{font-size:15px}#gltip em{font-style:normal;font-size:12px;color:var(--muted)}
 .lesson{border-top:1px solid var(--line);padding-top:8px;margin-top:28px}
 .lesson>h3{margin-top:14px}
 .lesson ul,.lesson ol{padding-left:22px}
